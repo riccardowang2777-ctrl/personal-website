@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>职业、学科与 piacere 背诵清单 · Richard Wang</title>
+<link rel="stylesheet" href="/style.css">
+<!--
+  重音标记写法：在重读元音前加一个反引号 `，例如 farmac`ista、m`edico。
+  页面加载时由文末脚本把它换成红色小撇（.st）。词尾书面重音（è、università）直接照常写。
+  冠词、介词、代词、连词等虚词和单音节词不标；外来词（shopping、rock、badminton…）不标。
+-->
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-family: "Segoe UI", "Calibri", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.62;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-header {
+    border-bottom: 2.5px solid #0f172a;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .doc-header h1 { font-size: 15.5pt; color: #0f172a; margin: 0 0 2px 0; }
+  .doc-header .sub { font-size: 8.8pt; color: #475569; }
+  .legend { font-size: 8.5pt; display: flex; gap: 6px; white-space: nowrap; flex-shrink: 0; }
+  .tag-in { background: #dbeafe; color: #1e40af; padding: 0 5px; border-radius: 3px; font-weight: 600; font-size: 8pt; }
+  .tag-ex { background: #f3e8ff; color: #6b21a8; padding: 0 5px; border-radius: 3px; font-weight: 600; font-size: 8pt; }
+  .tag-tpl { background: #dcfce7; color: #166534; padding: 0 5px; border-radius: 3px; font-weight: 600; font-size: 8pt; }
+  .tag-warn { background: #ffedd5; color: #9a3412; padding: 0 5px; border-radius: 3px; font-weight: 600; font-size: 8pt; }
+
+  h2 {
+    font-size: 11.4pt;
+    color: #0f172a;
+    background: #f1f5f9;
+    border-left: 4px solid #0f172a;
+    padding: 3.5px 9px;
+    margin: 12px 0 6px 0;
+    break-after: avoid;
+  }
+  h3 { font-size: 10pt; color: #1e293b; margin: 8px 0 4px 0; break-after: avoid; }
+  h4 { font-size: 9.4pt; color: #334155; margin: 6px 0 3px 0; break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 7px 0; font-size: 9.2pt; }
+  tr { break-inside: avoid; }
+  th, td { border: 1px solid #cbd5e1; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; color: #0f172a; }
+  td.zh { color: #475569; }
+  .callout-info, .callout-warn, .callout-green {
+    padding: 5px 9px;
+    margin: 5px 0 8px 0;
+    font-size: 9.1pt;
+    break-inside: avoid;
+  }
+  .callout-info { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 3.5px solid #2563eb; }
+  .callout-warn { background: #fff7ed; border: 1px solid #fed7aa; border-left: 3.5px solid #ea580c; }
+  .callout-green { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 3.5px solid #16a34a; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .two-col > div { min-width: 0; }
+  ul { margin: 3px 0 6px 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .avoid-break { break-inside: avoid; }
+  .page-break { break-before: page; }
+  .it { font-weight: 600; color: #0f172a; }
+  .wrong { color: #b91c1c; text-decoration: line-through; }
+  .right { color: #15803d; font-weight: 600; }
+  .key { color: #1d4ed8; font-weight: 700; }
+  .grp { background: #f1f5f9; font-weight: 600; color: #334155; font-size: 8.8pt; }
+
+  /* 红色小撇：标在重读元音正上方 */
+  .st { position: relative; }
+  .st::after {
+    content: "\2019";
+    position: absolute;
+    left: 50%;
+    top: -0.3em;
+    transform: translateX(-45%);
+    color: #dc2626;
+    font-weight: 800;
+    font-size: 1.05em;
+    line-height: 1;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+  .st.si::after { top: -0.46em; }
+  .demo .st::after { font-size: 1.2em; }
+
+  .quiz ol { padding-left: 20px; margin: 2px 0 6px 0; }
+  .quiz li { margin: 3px 0; }
+  .blank { display: inline-block; min-width: 70px; border-bottom: 1px solid #64748b; }
+  .ans { font-size: 9pt; }
+  .ans li { margin: 1px 0; }
+</style>
+<style>
+@media screen{
+ body{font-size:16px;background:var(--bg)}
+ .note{max-width:960px;margin:0 auto;padding:32px 20px 48px}
+ .note table{font-size:15px}
+ .note .callout-info,.note .callout-warn,.note .callout-green{font-size:15px;border-radius:8px}
+ .note h2{font-size:20px;border-radius:0 6px 6px 0;margin-top:28px}
+ .note h3{font-size:17px}.note h4{font-size:16px}
+ .doc-header h1{font-size:26px}.doc-header .sub{font-size:14px}
+ .legend{font-size:13px}.tag-in,.tag-ex,.tag-tpl,.tag-warn{font-size:12px}
+ .ans{font-size:15px}
+}
+@media screen and (max-width:720px){
+ .two-col{grid-template-columns:1fr}
+ .doc-header{flex-direction:column;align-items:flex-start}
+ .note table{display:block;overflow-x:auto}
+}
+@media print{.site-head,.site-foot{display:none}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="/"><span class="flag"><i></i><i></i><i></i></span>Richard Wang</a><nav class="nav"><a href="/">首页</a><a href="/italiano.html" class="on">意大利语笔记</a></nav></div></header>
+<main class="note">
+
+<div class="doc-header">
+  <div>
+    <h1>职业、学科与 piacere 背诵清单</h1>
+    <div class="sub">范围：第 8–9 周词汇表（Lessico settimane 8 e 9）+ 第 8–9 周口语课件 + 第 9 周语法课件（piacere）+ 口语课第 19 课（Diciannovesima lezione）</div>
+  </div>
+  <div class="legend">
+    <span class="tag-in">课内</span>
+    <span class="tag-ex">拓展</span>
+    <span class="tag-tpl">句型</span>
+    <span class="tag-warn">易错</span>
+  </div>
+</div>
+
+<div class="callout-info demo">
+  <strong>重音怎么看：</strong>红色小撇 = 这个元音重读，例如 <span class="it">farmac`ista · m`edico · l`eggere · l`avorano · pall`avolo</span>。红撇只帮你读，<strong>考试照常拼写、不写红撇</strong>。
+  黑色的 <span class="it">è、sì、università、facoltà、perché</span> 是正式拼写里的重音符号，<strong>漏写算错</strong>。
+  冠词、介词、代词等虚词和单音节词不标；外来词（shopping、rock、badminton…）也不标。
+  <span class="tag-ex">拓展</span> 是课件以外补充的常用说法，先背课内。
+</div>
+
+<!-- ==================== 一、职业 ==================== -->
+<h2>一、职业 Le professi`oni（全部 41 个，按“阴性怎么变”分组）</h2>
+
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th style="width:37%">阳性</th><th style="width:37%">阴性</th><th>中文</th></tr>
+      <tr><td colspan="3" class="grp">A. -o → -a（15 个）</td></tr>
+      <tr><td class="it">il mecc`anico</td><td class="it">la mecc`anica</td><td class="zh">机修工</td></tr>
+      <tr><td class="it">il ma`estro</td><td class="it">la ma`estra</td><td class="zh">小学老师</td></tr>
+      <tr><td class="it">il segret`ario</td><td class="it">la segret`aria</td><td class="zh">秘书</td></tr>
+      <tr><td class="it">l'oper`aio</td><td class="it">l'oper`aia</td><td class="zh">工人</td></tr>
+      <tr><td class="it">il cu`oco</td><td class="it">la cu`oca</td><td class="zh">厨师</td></tr>
+      <tr><td class="it">l'impieg`ato</td><td class="it">l'impieg`ata</td><td class="zh">职员、白领</td></tr>
+      <tr><td class="it">il comm`esso</td><td class="it">la comm`essa</td><td class="zh">售货员、店员</td></tr>
+      <tr><td class="it">il veterin`ario</td><td class="it">la veterin`aria</td><td class="zh">兽医</td></tr>
+      <tr><td class="it">l'archit`etto</td><td class="it">l'archit`etta</td><td class="zh">建筑师</td></tr>
+      <tr><td class="it">il s`arto</td><td class="it">la s`arta</td><td class="zh">裁缝</td></tr>
+      <tr><td class="it">il polizi`otto</td><td class="it">la polizi`otta</td><td class="zh">警察</td></tr>
+      <tr><td class="it">l'avvoc`ato</td><td class="it">l'avvoc`ata</td><td class="zh">律师</td></tr>
+      <tr><td class="it">il matem`atico</td><td class="it">la matem`atica</td><td class="zh">数学家</td></tr>
+      <tr><td class="it">il biotecn`ologo</td><td class="it">la biotecn`ologa</td><td class="zh">生物技术专家</td></tr>
+      <tr><td class="it">il post`ino</td><td class="it">la post`ina</td><td class="zh">邮递员</td></tr>
+      <tr><td colspan="3" class="grp">B. -iere / -ere → -iera / -era（7 个）</td></tr>
+      <tr><td class="it">il cameri`ere</td><td class="it">la cameri`era</td><td class="zh">服务员</td></tr>
+      <tr><td class="it">il cassi`ere</td><td class="it">la cassi`era</td><td class="zh">收银员</td></tr>
+      <tr><td class="it">l'infermi`ere</td><td class="it">l'infermi`era</td><td class="zh">护士</td></tr>
+      <tr><td class="it">il parrucchi`ere</td><td class="it">la parrucchi`era</td><td class="zh">理发师</td></tr>
+      <tr><td class="it">il panetti`ere</td><td class="it">la panetti`era</td><td class="zh">面包师</td></tr>
+      <tr><td class="it">il pasticci`ere</td><td class="it">la pasticci`era</td><td class="zh">甜点师</td></tr>
+      <tr><td class="it">l'ingegn`ere</td><td class="it">l'ingegn`era</td><td class="zh">工程师</td></tr>
+    </table>
+  </div>
+  <div>
+    <table>
+      <tr><th style="width:37%">阳性</th><th style="width:37%">阴性</th><th>中文</th></tr>
+      <tr><td colspan="3" class="grp">C. -tore → -trice（3 个）</td></tr>
+      <tr><td class="it">il ristorat`ore</td><td class="it">la ristoratr`ice</td><td class="zh">餐馆老板</td></tr>
+      <tr><td class="it">il pitt`ore</td><td class="it">la pittr`ice</td><td class="zh">画家</td></tr>
+      <tr><td class="it">lo scritt`ore</td><td class="it">la scrittr`ice</td><td class="zh">作家</td></tr>
+      <tr><td colspan="3" class="grp">D. 加 -essa（4 个）</td></tr>
+      <tr><td class="it">il profess`ore</td><td class="it">la professor`essa</td><td class="zh">（中学、大学）老师；教授</td></tr>
+      <tr><td class="it">il dott`ore</td><td class="it">la dottor`essa</td><td class="zh">医生</td></tr>
+      <tr><td class="it">il v`igile</td><td class="it">la vigil`essa</td><td class="zh">城市警察、交警</td></tr>
+      <tr><td class="it">lo stud`ente</td><td class="it">la student`essa</td><td class="zh">学生</td></tr>
+      <tr><td colspan="3" class="grp">E. -ista / -a 结尾：阴阳同形，只换冠词（9 个）</td></tr>
+      <tr><td class="it">il bar`ista</td><td class="it">la bar`ista</td><td class="zh">咖啡师、吧台员</td></tr>
+      <tr><td class="it">il giornal`ista</td><td class="it">la giornal`ista</td><td class="zh">记者</td></tr>
+      <tr><td class="it">il farmac`ista</td><td class="it">la farmac`ista</td><td class="zh">药剂师</td></tr>
+      <tr><td class="it">il dent`ista</td><td class="it">la dent`ista</td><td class="zh">牙医</td></tr>
+      <tr><td class="it">l'art`ista</td><td class="it">l'art`ista</td><td class="zh">艺术家</td></tr>
+      <tr><td class="it">il tass`ista</td><td class="it">la tass`ista</td><td class="zh">出租车司机</td></tr>
+      <tr><td class="it">l'aut`ista</td><td class="it">l'aut`ista</td><td class="zh">司机</td></tr>
+      <tr><td class="it">il music`ista</td><td class="it">la music`ista</td><td class="zh">音乐家</td></tr>
+      <tr><td class="it">il pil`ota</td><td class="it">la pil`ota</td><td class="zh">飞行员；赛车手</td></tr>
+      <tr><td colspan="3" class="grp">F. -ante 结尾：阴阳同形（2 个）</td></tr>
+      <tr><td class="it">l'insegn`ante</td><td class="it">l'insegn`ante</td><td class="zh">老师</td></tr>
+      <tr><td class="it">il cant`ante</td><td class="it">la cant`ante</td><td class="zh">歌手</td></tr>
+      <tr><td colspan="3" class="grp">G. 只背阳性（1 个）</td></tr>
+      <tr><td class="it">il m`edico</td><td class="zh" colspan="2">医生（女医生常说 la dottor`essa）</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="callout-warn">
+    <span class="tag-warn">易错</span> <strong>冠词</strong>
+    <ul>
+      <li><span class="it">lo scritt`ore / uno scritt`ore</span>、<span class="it">lo stud`ente / uno stud`ente</span>：s + 辅音开头，用 lo / uno。</li>
+      <li>元音开头用 l'：<span class="it">l'insegn`ante, l'ingegn`ere, l'avvoc`ato, l'art`ista</span>。<br>
+        不定冠词阳性 <span class="it">un insegn`ante</span>（不加撇），阴性 <span class="it">un'insegn`ante</span>（加撇）。</li>
+      <li><span class="it">il pil`ota</span>：-a 结尾，但是阳性名词。</li>
+    </ul>
+  </div>
+  <div class="callout-info">
+    <strong>复数顺手记</strong>（听写里出现过）
+    <ul>
+      <li>-ista：<span class="it">i farmac`isti</span>（男 / 混合）· <span class="it">le farmac`iste</span>（女）</li>
+      <li><span class="it">il m`edico → i m`edici</span>，<span class="it">il mecc`anico → i mecc`anici</span>，<span class="it">il matem`atico → i matem`atici</span></li>
+      <li><span class="it">il cu`oco → i cu`ochi</span>，<span class="it">il biotecn`ologo → i biotecn`ologi</span></li>
+      <li>例：<span class="it">Marta e Giulio sono music`isti.</span>　<span class="it">Sandro e Gi`orgio f`anno i farmac`isti.</span></li>
+    </ul>
+  </div>
+</div>
+
+<h3>1.2 在哪工作？Dove lav`ora?</h3>
+<div class="callout-green">
+  <span class="tag-tpl">句型</span> <span class="it">Il farmac`ista lav`ora in farmac`ia.</span> 药剂师在药房工作。　<span class="it">Lo stud`ente st`udia a sc`uola / all'università.</span> 学生在学校 / 大学学习。
+</div>
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th>职业</th><th>lav`ora…</th><th>中文</th></tr>
+      <tr><td colspan="3" class="grp"><span class="tag-in">课内</span> 口语课连线题</td></tr>
+      <tr><td class="it">il farmac`ista</td><td class="it">in farmac`ia</td><td class="zh">在药房</td></tr>
+      <tr><td class="it">il giornal`ista</td><td class="it">alla redazi`one del giorn`ale</td><td class="zh">在报社编辑部</td></tr>
+      <tr><td class="it">il bar`ista</td><td class="it">al bar</td><td class="zh">在酒吧 / 咖啡馆</td></tr>
+      <tr><td class="it">il dott`ore</td><td class="it">allo st`udio m`edico / in osped`ale</td><td class="zh">在诊所 / 医院</td></tr>
+      <tr><td class="it">il v`igile</td><td class="it">in str`ada</td><td class="zh">在路上</td></tr>
+      <tr><td class="it">il cameri`ere</td><td class="it">al ristor`ante</td><td class="zh">在餐馆</td></tr>
+      <tr><td class="it">il parrucchi`ere</td><td class="it">nel sal`one per parrucchi`eri</td><td class="zh">在理发厅</td></tr>
+      <tr><td class="it">il panetti`ere</td><td class="it">in panetter`ia</td><td class="zh">在面包店</td></tr>
+      <tr><td class="it">l'avvoc`ato</td><td class="it">in tribun`ale</td><td class="zh">在法庭</td></tr>
+      <tr><td class="it">l'infermi`ere</td><td class="it">in osped`ale</td><td class="zh">在医院</td></tr>
+    </table>
+  </div>
+  <div>
+    <table>
+      <tr><th>职业</th><th>lav`ora…</th><th>中文</th></tr>
+      <tr><td colspan="3" class="grp"><span class="tag-ex">拓展</span> 其余职业</td></tr>
+      <tr><td class="it">l'insegn`ante, il profess`ore</td><td class="it">a sc`uola / all'università</td><td class="zh">在学校 / 大学</td></tr>
+      <tr><td class="it">il cu`oco, il ristorat`ore</td><td class="it">al ristor`ante</td><td class="zh">在餐馆</td></tr>
+      <tr><td class="it">l'oper`aio</td><td class="it">in f`abbrica</td><td class="zh">在工厂</td></tr>
+      <tr><td class="it">l'impieg`ato, il segret`ario</td><td class="it">in uff`icio</td><td class="zh">在办公室</td></tr>
+      <tr><td class="it">il comm`esso</td><td class="it">in neg`ozio</td><td class="zh">在商店</td></tr>
+      <tr><td class="it">il cassi`ere</td><td class="it">al supermerc`ato</td><td class="zh">在超市</td></tr>
+      <tr><td class="it">il pasticci`ere</td><td class="it">in pasticcer`ia</td><td class="zh">在甜品店</td></tr>
+      <tr><td class="it">il s`arto</td><td class="it">in sartor`ia</td><td class="zh">在裁缝铺</td></tr>
+      <tr><td class="it">il mecc`anico</td><td class="it">in offic`ina</td><td class="zh">在修车厂</td></tr>
+      <tr><td class="it">il m`edico, il dent`ista</td><td class="it">in osped`ale / in st`udio</td><td class="zh">在医院 / 诊所</td></tr>
+      <tr><td class="it">il post`ino</td><td class="it">alla p`osta</td><td class="zh">在邮局</td></tr>
+      <tr><td class="it">il pil`ota</td><td class="it">in a`ereo / all'aerop`orto</td><td class="zh">在飞机上 / 机场</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>1.3 做什么？Che c`osa fa?（第 19 课：职业 + 动词）</h3>
+<div class="callout-green">
+  <span class="tag-tpl">句型</span> 职业 + 动词第三人称单数 + 对象 + 地点：<span class="it">Il farmac`ista v`ende le medic`ine in farmac`ia.</span> 药剂师在药房卖药。<br>
+  第三人称单数词尾：<span class="it">-are → <span class="key">-a</span></span>（<span class="it">cur`are → c`ura</span>）；<span class="it">-ere / -ire → <span class="key">-e</span></span>（<span class="it">v`endere → v`ende, serv`ire → s`erve</span>）；<span class="it">f`are → fa</span> 不规则。
+</div>
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th style="width:30%">动词</th><th>课件例句</th></tr>
+      <tr><td><span class="it">studi`are</span> <span class="zh">学习</span></td><td class="it">La student`essa st`udia.</td></tr>
+      <tr><td><span class="it">cur`are</span> <span class="zh">治疗</span></td><td class="it">Il dott`ore c`ura i pazi`enti allo st`udio m`edico.<br><span class="zh">i pazi`enti 病人</span></td></tr>
+      <tr><td><span class="it">tagli`are</span> <span class="zh">剪</span></td><td class="it">La parrucchi`era t`aglia i cap`elli al sal`one per parrucchi`eri.<br><span class="zh">i cap`elli 头发</span></td></tr>
+      <tr><td><span class="it">controll`are</span> <span class="zh">指挥、检查</span></td><td class="it">Il v`igile contr`olla il tr`affico in str`ada.<br><span class="zh">il tr`affico 交通</span></td></tr>
+      <tr><td><span class="it">f`are</span> <span class="zh">做、干、从事</span></td><td class="it">Il bar`ista fa i caffè al bar.</td></tr>
+      <tr><td><span class="it">v`endere</span> <span class="zh">卖</span></td><td class="it">Il farmac`ista v`ende le medic`ine in farmac`ia.<br>La panetti`era v`ende il p`ane in panetter`ia.<br><span class="zh">le medic`ine 药 · il p`ane 面包</span></td></tr>
+    </table>
+  </div>
+  <div>
+    <table>
+      <tr><th style="width:30%">动词</th><th>课件例句</th></tr>
+      <tr><td><span class="it">dip`ingere</span> <span class="zh">画、绘画</span></td><td class="it">Il pitt`ore dip`inge i qu`adri.<br><span class="zh">i qu`adri 画、画作</span></td></tr>
+      <tr><td><span class="it">ass`istere</span> <span class="zh">照顾</span></td><td class="it">L'infermi`era ass`iste i pazi`enti.</td></tr>
+      <tr><td><span class="it">scr`ivere</span> <span class="zh">写</span></td><td class="it">Il giornal`ista scr`ive gli art`icoli alla redazi`one del giorn`ale.<br><span class="zh">gli art`icoli 文章</span></td></tr>
+      <tr><td><span class="it">dif`endere</span> <span class="zh">辩护</span></td><td class="it">L'avvoc`ato dif`ende i cli`enti in tribun`ale.<br><span class="zh">i cli`enti 当事人、客户</span></td></tr>
+      <tr><td><span class="it">serv`ire</span> <span class="zh">服务、上菜</span></td><td class="it">La cameri`era s`erve i cli`enti al ristor`ante.<br><span class="zh">i cli`enti 客人</span></td></tr>
+    </table>
+    <div class="callout-warn"><span class="tag-warn">易错</span> 重音：<span class="it">v`endere, dip`ingere, ass`istere, scr`ivere, dif`endere</span> 原形重音都不在 -ere 上；<span class="it">contr`olla, t`aglia, st`udia</span> 重音在词根。</div>
+  </div>
+</div>
+
+<h3>1.4 职业问答（问职业、问理想职业）</h3>
+<table>
+  <tr><th style="width:34%">问</th><th style="width:40%">答</th><th>说明</th></tr>
+  <tr><td class="it">C`osa fai nella v`ita? / Che c`osa fai nella v`ita?</td><td class="it">S`ono uno stud`ente di matem`atica all'università.<br>St`udio matem`atica all'università.</td><td class="zh">你是做什么的？学生、上班族都能这样问</td></tr>
+  <tr><td class="it">Che lav`oro fai?<br>Qual è il tuo lav`oro?<br>Qual è la tua professi`one?</td><td class="it">F`accio il cu`oco.<br>S`ono un cu`oco.<br>Lav`oro come cu`oco.</td><td class="zh">三种答法见下面的框。<strong>qual è 不加撇</strong>，不写成 <span class="wrong">qual'è</span></td></tr>
+  <tr><td class="it">Che lav`oro fa tuo p`adre / tua m`adre?</td><td class="it">Mio p`adre fa l'ingegn`ere. Mia m`adre è un'insegn`ante.</td><td class="zh">问家人的职业，动词用第三人称 fa / è</td></tr>
+  <tr><td class="it">D`ove lav`ori?</td><td class="it">Lav`oro in farmac`ia / al bar / a sc`uola.</td><td class="zh">你在哪工作？</td></tr>
+  <tr><td class="it">Com'è il tuo lav`oro?</td><td class="it">Il mio lav`oro è interess`ante, ma un po' fatic`oso.</td><td class="zh">你的工作怎么样？形容词见 1.5</td></tr>
+  <tr><td class="it">Ti pi`ace il tuo lav`oro?</td><td class="it">Sì, mi pi`ace m`olto! / No, non mi pi`ace.</td><td class="zh">接第三部分 piacere</td></tr>
+  <tr><td class="it"><strong>Qual è il tuo lav`oro ide`ale?</strong></td><td class="it">Il mio lav`oro ide`ale è il m`edico.<br>Il mio lav`oro ide`ale è f`are il pil`ota.</td><td class="zh">你的理想职业是什么？（课内原句）</td></tr>
+  <tr><td class="it">Perché?</td><td class="it">Perché è un lav`oro interess`ante e mi pi`ace aiut`are le pers`one.</td><td class="zh">为什么？<span class="tag-ex">拓展</span> aiut`are 帮助</td></tr>
+  <tr><td class="it"><span class="tag-ex">拓展</span> C`osa v`uoi f`are da gr`ande?<br>Che lav`oro v`uoi f`are?</td><td class="it">V`oglio f`are l'archit`etto.</td><td class="zh">你长大 / 以后想做什么？vol`ere 想要</td></tr>
+</table>
+
+<div class="two-col avoid-break">
+  <div class="callout-green">
+    <span class="tag-tpl">句型</span> <strong>回答职业的三种说法</strong>
+    <ul>
+      <li><span class="it">F`accio <span class="key">il / lo / la / l'</span> + 职业</span>：fare + <strong>定冠词</strong><br><span class="it">F`accio lo scritt`ore. F`accio l'insegn`ante.</span></li>
+      <li><span class="it">S`ono <span class="key">un / uno / una / un'</span> + 职业</span>：essere + <strong>不定冠词</strong><br><span class="it">S`ono uno stud`ente. S`ono un'infermi`era.</span></li>
+      <li><span class="it">Lav`oro come + 职业</span>：<strong>不加冠词</strong><br><span class="it">Lav`oro come cameri`era.</span>　<span class="wrong">Lavoro come la cameriera</span></li>
+    </ul>
+  </div>
+  <div>
+    <table>
+      <tr><th></th><th class="it">f`are 做</th><th class="it">`essere 是</th><th class="it">lavor`are 工作</th><th class="it">studi`are 学习</th></tr>
+      <tr><td>io</td><td class="it">f`accio</td><td class="it">s`ono</td><td class="it">lav`oro</td><td class="it">st`udio</td></tr>
+      <tr><td>tu</td><td class="it">fai</td><td class="it">sei</td><td class="it">lav`ori</td><td class="it">st`udi</td></tr>
+      <tr><td>lui / lei</td><td class="it">fa</td><td class="it">è</td><td class="it">lav`ora</td><td class="it">st`udia</td></tr>
+      <tr><td>noi</td><td class="it">facci`amo</td><td class="it">si`amo</td><td class="it">lavori`amo</td><td class="it">studi`amo</td></tr>
+      <tr><td>voi</td><td class="it">f`ate</td><td class="it">si`ete</td><td class="it">lavor`ate</td><td class="it">studi`ate</td></tr>
+      <tr><td>loro</td><td class="it">f`anno</td><td class="it">s`ono</td><td class="it">l`avorano</td><td class="it">st`udiano</td></tr>
+    </table>
+    <div class="callout-warn" style="margin-top:0"><span class="tag-warn">易错</span> <span class="it">l`avorano, st`udiano</span>：重音退到前面，不读成 lavor<u>a</u>no、studi<u>a</u>no。</div>
+  </div>
+</div>
+
+<h3>1.5 形容工作 / 课程的形容词 Com'è…?</h3>
+<table>
+  <tr><th>形容词</th><th>中文</th><th>形容词</th><th>中文</th><th>形容词</th><th>中文</th></tr>
+  <tr><td class="it">fatic`oso / fatic`osa</td><td class="zh">累人的</td><td class="it">pes`ante</td><td class="zh">繁重的、沉闷的</td><td class="it">f`acile</td><td class="zh">容易的</td></tr>
+  <tr><td class="it">diff`icile</td><td class="zh">难的</td><td class="it">divert`ente</td><td class="zh">好玩的、有趣的</td><td class="it">piac`evole</td><td class="zh">令人愉快的</td></tr>
+  <tr><td class="it">b`ello / b`ella</td><td class="zh">好的、美的</td><td class="it">interess`ante</td><td class="zh">有意思的</td><td class="it">noi`oso / noi`osa</td><td class="zh">无聊的</td></tr>
+  <tr><td class="it">vic`ino / vic`ina (a c`asa)</td><td class="zh">离家近</td><td class="it">lont`ano / lont`ana (da c`asa)</td><td class="zh">离家远</td><td colspan="2" class="zh">注意介词：<span class="it">vic`ino <span class="key">a</span></span>、<span class="it">lont`ano <span class="key">da</span></span></td></tr>
+</table>
+<div class="callout-green">
+  <span class="tag-tpl">句型</span> <span class="it">Il mio lav`oro è divert`ente, ma è lont`ano da c`asa.</span>　<span class="it">La lezi`one di itali`ano è b`ella e interess`ante, ma un po' fatic`osa.</span><br>
+  阴性名词配 -a：<span class="it">la lezi`one è noi<span class="key">`osa</span></span>；以 -e 结尾的形容词不变：<span class="it">il c`orso / la lezi`one è diff`icile</span>。
+</div>
+
+<!-- ==================== 二、学科 ==================== -->
+<h2>二、学科 Le mat`erie（附带）</h2>
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th>学科</th><th>中文</th><th>学科</th><th>中文</th></tr>
+      <tr><td colspan="4" class="grp">专业方向 Le facoltà</td></tr>
+      <tr><td class="it">l'automazi`one</td><td class="zh">自动化</td><td class="it">le biotecnolog`ie</td><td class="zh">生物技术</td></tr>
+      <tr><td class="it">la matem`atica</td><td class="zh">数学</td><td></td><td></td></tr>
+      <tr><td colspan="4" class="grp">课程 Le mat`erie scol`astiche / universit`arie</td></tr>
+      <tr><td class="it">il cin`ese</td><td class="zh">中文</td><td class="it">la st`oria</td><td class="zh">历史</td></tr>
+      <tr><td class="it">l'itali`ano</td><td class="zh">意大利语</td><td class="it">la geograf`ia</td><td class="zh">地理</td></tr>
+      <tr><td class="it">l'ingl`ese</td><td class="zh">英语</td><td class="it">l'`arte</td><td class="zh">美术</td></tr>
+      <tr><td class="it">la m`usica</td><td class="zh">音乐</td><td class="it">l'educazi`one f`isica</td><td class="zh">体育</td></tr>
+      <tr><td class="it">la ch`imica</td><td class="zh">化学</td><td class="it">la biolog`ia</td><td class="zh">生物</td></tr>
+      <tr><td class="it">la f`isica</td><td class="zh">物理</td><td></td><td></td></tr>
+    </table>
+    <div class="callout-warn"><span class="tag-warn">易错</span> 重音：<span class="it">geograf`ia, biolog`ia, biotecnolog`ie</span> 重音在 i 上；<span class="it">ch`imica, f`isica, m`usica, matem`atica</span> 重音在前面（倒数第三音节）。</div>
+  </div>
+  <div>
+    <table>
+      <tr><th>问</th><th>答</th></tr>
+      <tr><td class="it">C`osa st`udi?</td><td class="it">St`udio biotecnolog`ie.</td></tr>
+      <tr><td class="it">Che / Qu`ali mat`erie st`udi?</td><td class="it">St`udio itali`ano, st`oria e matem`atica.</td></tr>
+      <tr><td class="it">Qual è la tua mat`eria prefer`ita?</td><td class="it">La mia mat`eria prefer`ita è l'itali`ano!</td></tr>
+      <tr><td class="it">Qu`ali s`ono le tue mat`erie prefer`ite?</td><td class="it">Le mie mat`erie prefer`ite s`ono l'`arte e la f`isica.</td></tr>
+      <tr><td class="it">Com'è la lezi`one di st`oria?</td><td class="it">La lezi`one di st`oria è f`acile, ma un po' noi`osa.</td></tr>
+      <tr><td class="it">Com'è il tuo c`orso di st`udi?</td><td class="it">Il mio c`orso di st`udi è diff`icile, ma interess`ante.</td></tr>
+      <tr><td class="it">Ti pi`ace la ch`imica?</td><td class="it">Sì, mi pi`ace m`olto. / No, non mi pi`ace.</td></tr>
+    </table>
+    <div class="callout-info">听写原句：<span class="it">Il c`orso di biolog`ia è m`olto interess`ante!　Lara e Sim`one st`udiano automazi`one.　St`udio ch`imica t`utti i gi`orni!</span></div>
+  </div>
+</div>
+
+<!-- ==================== 三、piacere ==================== -->
+<h2>三、piac`ere 和业余爱好 Gli hobby</h2>
+
+<h3>3.1 两个 piac`ere</h3>
+<div class="two-col">
+  <div class="callout-info" style="margin-top:0">
+    <strong>名词：幸会、愉快</strong><br>
+    <span class="it">Mi chi`amo Isab`ella, piac`ere!</span> 我叫 Isabella，很高兴认识你！
+  </div>
+  <div class="callout-info" style="margin-top:0">
+    <strong>动词：使……喜欢</strong><br>
+    <span class="it">Mi pi`ace la p`asta.</span> 字面意思是“意面使我喜欢”：<strong>喜欢的东西是主语</strong>，人是间接宾语。
+  </div>
+</div>
+
+<h3>3.2 变位和间接宾语代词</h3>
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th>主语（被喜欢的）</th><th>piac`ere</th><th>例</th></tr>
+      <tr><td>io 我</td><td class="it">pi`accio</td><td class="it">Ti pi`accio? 你喜欢我吗？</td></tr>
+      <tr><td>tu 你</td><td class="it">pi`aci</td><td class="it">Mi pi`aci. 我喜欢你。</td></tr>
+      <tr><td>lui / lei / 它</td><td class="it key">pi`ace</td><td class="it">Mi pi`ace il l`ibro.</td></tr>
+      <tr><td>noi 我们</td><td class="it">piacci`amo</td><td class="zh">很少用</td></tr>
+      <tr><td>voi 你们</td><td class="it">piac`ete</td><td class="zh">很少用</td></tr>
+      <tr><td>loro / 它们</td><td class="it key">pi`acciono</td><td class="it">Mi pi`acciono i l`ibri.</td></tr>
+    </table>
+    <div class="callout-warn"><span class="tag-warn">易错</span> 最常用的就是 <span class="it">pi`ace</span> 和 <span class="it">pi`acciono</span>。注意重音：<span class="it">pi`acciono</span> 读 PIÀC-cio-no，不读 piacci<u>o</u>no。</div>
+  </div>
+  <div>
+    <table>
+      <tr><th>谁喜欢</th><th>间宾代词</th><th>重读形式（强调）</th></tr>
+      <tr><td>我</td><td class="it">mi</td><td class="it">a me</td></tr>
+      <tr><td>你</td><td class="it">ti</td><td class="it">a te</td></tr>
+      <tr><td>他</td><td class="it">gli</td><td class="it">a lui</td></tr>
+      <tr><td>她 / 您</td><td class="it">le / Le</td><td class="it">a lei / a Lei</td></tr>
+      <tr><td>我们</td><td class="it">ci</td><td class="it">a noi</td></tr>
+      <tr><td>你们</td><td class="it">vi</td><td class="it">a voi</td></tr>
+      <tr><td>他们</td><td class="it">gli</td><td class="it">a l`oro</td></tr>
+    </table>
+    <div class="callout-info">
+      <span class="it">Mi pi`ace…</span> = <span class="it">A me pi`ace…</span>（强调“是我喜欢”），<strong>两个不能同时用</strong>：<span class="wrong">A me mi piace</span>。<br>
+      说人名时用 a + 人：<span class="it">A C`arlo pi`ace la p`izza.　A mia m`adre pi`ace l`eggere.</span><br>
+      <span class="it">gli</span> 既是“对他”，也是“对他们”。
+    </div>
+  </div>
+</div>
+
+<h3>3.3 核心规则：动词跟“被喜欢的东西”变</h3>
+<div class="callout-green">
+  <span class="tag-tpl">结构</span>　<span class="it">mi / ti / gli / le / ci / vi / gli</span> + <span class="it">pi`ace / pi`acciono</span> + 喜欢的东西　　选动词前先问：<strong>喜欢的东西是单数还是复数？</strong>
+</div>
+<div class="two-col">
+  <table>
+    <tr><th colspan="2">用 pi`ace（主语是“它”）</th></tr>
+    <tr><td>单数名词</td><td class="it">Mi pi`ace il l`ibro.</td></tr>
+    <tr><td>不可数名词</td><td class="it">Mi pi`ace l'`acqua. Mi pi`ace la m`usica.</td></tr>
+    <tr><td>动词原形（一个或几个）</td><td class="it">Mi pi`ace studi`are l'itali`ano.<br>Mi pi`ace l`eggere e gioc`are ai videogi`ochi.</td></tr>
+  </table>
+  <table>
+    <tr><th colspan="2">用 pi`acciono（主语是“它们”）</th></tr>
+    <tr><td>复数名词</td><td class="it">Mi pi`acciono i l`ibri. Ti pi`acciono i g`atti?</td></tr>
+    <tr><td>几个单数名词</td><td class="it">Mi pi`acciono il c`alcio e il basket.</td></tr>
+    <tr><td><span class="tag-warn">对比</span></td><td class="it">Mi pi`acciono i film d'azi`one.<br>Mi <span class="key">pi`ace</span> guard`are i film d'azi`one.</td></tr>
+  </table>
+</div>
+<div class="two-col">
+  <div class="callout-warn">
+    <span class="tag-warn">易错</span> <strong>喜欢的对象是人时，动词跟着被喜欢的人变</strong>
+    <ul>
+      <li>我喜欢你：<span class="it">Mi pi`aci.</span>（你使我喜欢 → 用第二人称 pi`aci）</li>
+      <li>你喜欢我：<span class="it">Ti pi`accio.</span>（我使你喜欢 → 用第一人称 pi`accio）</li>
+      <li>她喜欢他：<span class="it">Le pi`ace lui.</span>　他喜欢她：<span class="it">Gli pi`ace lei.</span></li>
+      <li>她喜欢她的老师：<span class="it">Le pi`ace il suo insegn`ante.</span></li>
+    </ul>
+  </div>
+  <div class="callout-info">
+    <strong>否定、提问和回应</strong>
+    <ul>
+      <li>否定：non 放在代词前，<span class="it">Non mi pi`ace. Non mi pi`acciono i film horror.</span></li>
+      <li>提问：<span class="it">Ti pi`ace…? Vi pi`acciono…? A te pi`ace…?</span></li>
+      <li>回答：<span class="it">Sì, mi pi`ace m`olto! / No, non mi pi`ace.</span></li>
+      <li>反问：<span class="it">E a te?</span> 你呢？　<span class="it">Sec`ondo me… E sec`ondo te? / E per te?</span></li>
+      <li><span class="tag-ex">拓展</span> <span class="it">`Anche a me!</span> 我也喜欢。　<span class="it">Nemm`eno a me.</span> 我也不喜欢。　<span class="it">Non mi pi`ace per ni`ente.</span> 一点也不喜欢。</li>
+    </ul>
+  </div>
+</div>
+
+<h3>3.4 爱好词汇 Gli hobby（每类都配“Mi piace + 动词 + 东西”）</h3>
+
+<div class="two-col">
+  <div>
+    <h4>🎬 电影 i film</h4>
+    <table>
+      <tr><td class="it" colspan="2">Mi pi`ace guard`are i film… 我喜欢看……电影<br>Mi pi`ace and`are al c`inema a guard`are… 我喜欢去电影院看……</td></tr>
+      <tr><td colspan="2" class="grp"><span class="tag-in">课内</span> 类型</td></tr>
+      <tr><td class="it">i film horror</td><td class="zh">恐怖片</td></tr>
+      <tr><td class="it">i film rom`antici</td><td class="zh">爱情片</td></tr>
+      <tr><td class="it">i film d'azi`one</td><td class="zh">动作片</td></tr>
+      <tr><td class="it">i film di animazi`one</td><td class="zh">动画片</td></tr>
+      <tr><td class="it">i film strani`eri</td><td class="zh">外国电影</td></tr>
+      <tr><td colspan="2" class="grp"><span class="tag-ex">拓展</span> 类型</td></tr>
+      <tr><td class="it">i film c`omici / le comm`edie</td><td class="zh">喜剧片</td></tr>
+      <tr><td class="it">i film di fantasci`enza</td><td class="zh">科幻片</td></tr>
+      <tr><td class="it">i film gi`alli</td><td class="zh">侦探片、悬疑片</td></tr>
+      <tr><td class="it">i film d'avvent`ura</td><td class="zh">冒险片</td></tr>
+      <tr><td class="it">i document`ari</td><td class="zh">纪录片</td></tr>
+      <tr><td class="it">i film cin`esi / itali`ani / americ`ani</td><td class="zh">中国 / 意大利 / 美国电影</td></tr>
+      <tr><td class="it">le s`erie TV</td><td class="zh">电视剧（课件：guard`are le s`erie 看剧）</td></tr>
+      <tr><td class="it">guard`are la televisi`one</td><td class="zh">看电视（第 19 课）</td></tr>
+    </table>
+    <div class="callout-warn"><span class="tag-warn">易错</span> <span class="it">il film → i film</span>：复数不变；形容词用阳性复数：<span class="it">i film rom`antic<span class="key">i</span>, i film strani`er<span class="key">i</span></span>。</div>
+
+    <h4>📚 阅读 l`eggere</h4>
+    <table>
+      <tr><td class="it" colspan="2">Mi pi`ace l`eggere i rom`anzi. 我喜欢读小说。</td></tr>
+      <tr><td class="it">i l`ibri</td><td class="zh">书</td></tr>
+      <tr><td class="it">i rom`anzi</td><td class="zh">小说</td></tr>
+      <tr><td class="it">i fum`etti</td><td class="zh">漫画、连环画</td></tr>
+      <tr><td class="it">i manga</td><td class="zh">日本漫画</td></tr>
+      <tr><td class="it"><span class="tag-ex">拓展</span> le poes`ie / i gi`ornali</td><td class="zh">诗歌 / 报纸</td></tr>
+    </table>
+  </div>
+
+  <div>
+    <h4>🎵 音乐 la m`usica</h4>
+    <table>
+      <tr><td class="it" colspan="2">Mi pi`ace ascolt`are la m`usica… 我喜欢听……音乐</td></tr>
+      <tr><td colspan="2" class="grp"><span class="tag-in">课内</span> 类型</td></tr>
+      <tr><td class="it">la m`usica cl`assica</td><td class="zh">古典音乐</td></tr>
+      <tr><td class="it">la m`usica pop</td><td class="zh">流行音乐</td></tr>
+      <tr><td class="it">la m`usica rock</td><td class="zh">摇滚</td></tr>
+      <tr><td class="it">la m`usica rap</td><td class="zh">说唱</td></tr>
+      <tr><td class="it">la m`usica cin`ese / itali`ana</td><td class="zh">中国 / 意大利音乐</td></tr>
+      <tr><td class="it">la m`usica core`ana (k-pop)</td><td class="zh">韩国音乐（K-pop）</td></tr>
+      <tr><td colspan="2" class="grp"><span class="tag-ex">拓展</span> 类型</td></tr>
+      <tr><td class="it">il jazz / la m`usica elettr`onica</td><td class="zh">爵士 / 电子音乐</td></tr>
+      <tr><td class="it">la l`irica / l'`opera</td><td class="zh">歌剧</td></tr>
+      <tr><td class="it">la m`usica popol`are / folk</td><td class="zh">民间音乐、民谣</td></tr>
+      <tr><td colspan="2" class="grp">演奏乐器 suon`are（课件：suon`are la chit`arra / uno strum`ento）</td></tr>
+      <tr><td class="it">suon`are la chit`arra</td><td class="zh">弹吉他</td></tr>
+      <tr><td class="it">suon`are uno strum`ento</td><td class="zh">演奏乐器</td></tr>
+      <tr><td class="it"><span class="tag-ex">拓展</span> suon`are il pianof`orte</td><td class="zh">弹钢琴</td></tr>
+      <tr><td class="it"><span class="tag-ex">拓展</span> suon`are il viol`ino / la batter`ia</td><td class="zh">拉小提琴 / 打架子鼓</td></tr>
+      <tr><td class="it">cant`are</td><td class="zh">唱歌（cant`ante 歌手）<br><span class="it">Mi pi`ace cant`are.</span></td></tr>
+    </table>
+    <div class="callout-warn"><span class="tag-warn">易错</span> 乐器用 <span class="it">suon`are</span>，<strong>不用</strong> <span class="it">gioc`are</span>：<span class="right">suonare la chitarra</span>　<span class="wrong">giocare la chitarra</span></div>
+
+    <h4>💃 跳舞 il b`allo</h4>
+    <table>
+      <tr><td class="it">il b`allo / la d`anza</td><td class="zh">舞蹈</td></tr>
+      <tr><td class="it">ball`are</td><td class="zh">跳舞</td></tr>
+      <tr><td class="it" colspan="2">Mi pi`ace ball`are. = Mi pi`ace il b`allo. = Mi pi`ace la d`anza.</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <h4>⚽ 运动 lo sport</h4>
+    <table>
+      <tr><td class="it" colspan="2">Mi pi`ace gioc`are a basket. 我喜欢打篮球。　Mi pi`ace f`are n`uoto. 我喜欢游泳。</td></tr>
+      <tr><td colspan="2" class="grp">球类：gioc`are <span class="key">a</span> + 球（不加冠词）</td></tr>
+      <tr><td class="it">gioc`are a c`alcio</td><td class="zh">踢足球</td></tr>
+      <tr><td class="it">gioc`are a basket</td><td class="zh">打篮球</td></tr>
+      <tr><td class="it">gioc`are a pall`avolo</td><td class="zh">打排球</td></tr>
+      <tr><td class="it">gioc`are a tennis</td><td class="zh">打网球</td></tr>
+      <tr><td class="it">gioc`are a badminton</td><td class="zh">打羽毛球</td></tr>
+      <tr><td class="it">gioc`are a ping pong</td><td class="zh">打乒乓球</td></tr>
+      <tr><td colspan="2" class="grp">其他运动：f`are + 运动</td></tr>
+      <tr><td class="it">f`are n`uoto</td><td class="zh">游泳</td></tr>
+      <tr><td class="it">f`are cicl`ismo</td><td class="zh">骑行</td></tr>
+      <tr><td class="it">f`are sport / lo sport</td><td class="zh">做运动</td></tr>
+      <tr><td class="it">and`are in pal`estra</td><td class="zh">去健身房（课件对话）</td></tr>
+      <tr><td class="it"><span class="tag-ex">拓展</span> c`orrere / f`are jogging</td><td class="zh">跑步</td></tr>
+      <tr><td class="it"><span class="tag-ex">拓展</span> sci`are / f`are trekking</td><td class="zh">滑雪 / 徒步</td></tr>
+    </table>
+    <div class="callout-warn"><span class="tag-warn">易错</span> 动词后不加冠词：<span class="it">gioc`are a c`alcio</span>；名词作主语要加：<span class="it">Mi pi`ace <span class="key">il</span> c`alcio.</span> 两项运动用复数：<span class="it">Mi pi`acciono il c`alcio e il basket.</span></div>
+  </div>
+
+  <div>
+    <h4>🍜 美食 la cuc`ina</h4>
+    <table>
+      <tr><td class="it" colspan="2">Mi pi`ace mangi`are la cuc`ina itali`ana. 我喜欢吃意大利菜。<br>Mi pi`ace cucin`are. 我喜欢做饭。</td></tr>
+      <tr><td class="it">la cuc`ina cin`ese</td><td class="zh">中国菜</td></tr>
+      <tr><td class="it">la cuc`ina itali`ana</td><td class="zh">意大利菜</td></tr>
+      <tr><td class="it">la cuc`ina giappon`ese</td><td class="zh">日本菜</td></tr>
+      <tr><td class="it"><span class="tag-ex">拓展</span> la cuc`ina core`ana / franc`ese</td><td class="zh">韩国菜 / 法国菜</td></tr>
+      <tr><td class="it">mangi`are / cucin`are</td><td class="zh">吃 / 做饭</td></tr>
+    </table>
+
+    <h4>🎮 其他爱好</h4>
+    <table>
+      <tr><td class="it">gioc`are ai videogi`ochi<br>gioc`are con i videogi`ochi</td><td class="zh">玩电子游戏<br><span class="it">Mi pi`acciono i videogi`ochi.</span></td></tr>
+      <tr><td class="it">f`are shopping / lo shopping</td><td class="zh">购物<br><span class="it">Mi pi`ace f`are shopping.</span></td></tr>
+      <tr><td class="it">gioc`are a Mahjong</td><td class="zh">打麻将</td></tr>
+      <tr><td class="it">gioc`are a c`arte</td><td class="zh">打牌</td></tr>
+      <tr><td class="it">pratic`are la calligraf`ia</td><td class="zh">练书法</td></tr>
+      <tr><td class="it">f`are Tai Ji Quan / f`are yoga</td><td class="zh">打太极 / 练瑜伽</td></tr>
+      <tr><td class="it">pratic`are l'itali`ano</td><td class="zh">练习意大利语</td></tr>
+      <tr><td colspan="2" class="grp"><span class="tag-ex">拓展</span></td></tr>
+      <tr><td class="it">viaggi`are</td><td class="zh">旅行</td></tr>
+      <tr><td class="it">disegn`are / dip`ingere</td><td class="zh">画画（dipingere 重音 di-PÌN-ge-re）</td></tr>
+      <tr><td class="it">f`are fotograf`ie</td><td class="zh">拍照</td></tr>
+      <tr><td class="it">usc`ire con gli am`ici</td><td class="zh">和朋友出去玩</td></tr>
+      <tr><td class="it">f`are una passeggi`ata</td><td class="zh">散步</td></tr>
+      <tr><td class="it">dorm`ire</td><td class="zh">睡觉</td></tr>
+    </table>
+  </div>
+</div>
+
+<h3>3.5 聊爱好：问句和对话模板</h3>
+<div class="two-col avoid-break">
+  <table>
+    <tr><th>问</th><th>答</th></tr>
+    <tr><td class="it">C`osa ti pi`ace f`are nel t`empo l`ibero?</td><td class="it">Nel t`empo l`ibero mi pi`ace l`eggere.</td></tr>
+    <tr><td class="it">C`osa fai nel t`empo l`ibero?</td><td class="it">Nel t`empo l`ibero f`accio sport.</td></tr>
+    <tr><td class="it">Qu`ali s`ono i tuoi hobby?</td><td class="it">I miei hobby s`ono la m`usica e il b`allo.</td></tr>
+    <tr><td class="it">C`osa ti pi`ace? / A te c`osa pi`ace?</td><td class="it">Mi pi`ace gioc`are a basket, l`eggere i rom`anzi e gioc`are ai videogi`ochi!</td></tr>
+    <tr><td class="it">Che film ti pi`acciono?</td><td class="it">Mi pi`acciono i film di animazi`one.</td></tr>
+    <tr><td class="it">Che m`usica ti pi`ace?</td><td class="it">Mi pi`ace la m`usica pop.</td></tr>
+    <tr><td class="it">Che sport fai? / Ti pi`ace lo sport?</td><td class="it">Gi`oco a pall`avolo. / Sì, mi pi`ace m`olto.</td></tr>
+    <tr><td class="it">Ti pi`ace cucin`are?</td><td class="it">No, non mi pi`ace. Mi pi`ace mangi`are!</td></tr>
+  </table>
+  <div class="callout-green" style="margin-top:4px">
+    <span class="tag-tpl">课件对话</span>
+    <ul style="list-style:none; padding-left:0">
+      <li>– <span class="it">Mi pi`ace gioc`are con i videogi`ochi, e a te?</span><br>　我喜欢玩游戏，你呢？</li>
+      <li>– <span class="it">Non mi pi`ace, mi pi`ace lo sport e and`are in pal`estra.</span><br>　我不喜欢，我喜欢运动和去健身房。</li>
+      <li>– <span class="it">Va b`ene. Sec`ondo me è `anche interess`ante suon`are uno strum`ento. E sec`ondo te? / E per te?</span><br>　好吧。我觉得弹乐器也很有意思，你觉得呢？</li>
+      <li>– <span class="it">Sì, `anche per me. Mi pi`ace suon`are la chit`arra.</span><br>　是的，我也觉得。我喜欢弹吉他。</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 四、自测 ==================== -->
+<h2>四、自测（先做，再看后面的答案）</h2>
+<div class="quiz two-col">
+  <div>
+    <h4>A. 写出阴性（带冠词）</h4>
+    <ol>
+      <li><span class="it">il cameri`ere →</span> <span class="blank"></span></li>
+      <li><span class="it">il pitt`ore →</span> <span class="blank"></span></li>
+      <li><span class="it">il dott`ore →</span> <span class="blank"></span></li>
+      <li><span class="it">il v`igile →</span> <span class="blank"></span></li>
+      <li><span class="it">il farmac`ista →</span> <span class="blank"></span></li>
+      <li><span class="it">il ristorat`ore →</span> <span class="blank"></span></li>
+      <li><span class="it">lo stud`ente →</span> <span class="blank"></span></li>
+      <li><span class="it">l'ingegn`ere →</span> <span class="blank"></span></li>
+      <li><span class="it">il profess`ore →</span> <span class="blank"></span></li>
+      <li><span class="it">lo scritt`ore →</span> <span class="blank"></span></li>
+    </ol>
+    <h4>B. 填冠词（不需要就写 ×）</h4>
+    <ol start="11">
+      <li><span class="it">F`accio <span class="blank"></span> scritt`ore.</span></li>
+      <li><span class="it">S`ono <span class="blank"></span> insegn`ante.</span>（女）</li>
+      <li><span class="it">Lav`oro come <span class="blank"></span> m`edico.</span></li>
+      <li><span class="it">C`arla fa <span class="blank"></span> panetti`era.</span></li>
+      <li><span class="it">Gi`orgio è <span class="blank"></span> stud`ente.</span></li>
+    </ol>
+    <h4>C. 圈出重读音节</h4>
+    <ol start="16">
+      <li class="it">medico · leggere · lavorano · pallavolo</li>
+      <li class="it">farmacia · fabbrica · difficile · piacciono</li>
+    </ol>
+  </div>
+  <div>
+    <h4>D. 填 piace / piacciono（必要时加代词）</h4>
+    <ol start="18">
+      <li><span class="it">A C`arlo <span class="blank"></span> m`olto la p`izza.</span></li>
+      <li><span class="it">A noi <span class="blank"></span> i g`atti.</span></li>
+      <li><span class="it">A te <span class="blank"></span> and`are al c`inema?</span></li>
+      <li><span class="it">Rag`azzi, <span class="blank"></span> qu`este sc`arpe?</span></li>
+      <li><span class="it">Mi <span class="blank"></span> i film d'azi`one.</span></li>
+      <li><span class="it">Mi <span class="blank"></span> guard`are i film d'azi`one.</span></li>
+      <li><span class="it">Ti <span class="blank"></span> il c`alcio e il basket?</span></li>
+      <li><span class="it">A mia m`adre <span class="blank"></span> l`eggere.</span></li>
+    </ol>
+    <h4>E. 翻译成意大利语</h4>
+    <ol start="26">
+      <li>你是做什么工作的？——我是护士。（女，三种说法）</li>
+      <li>你的理想职业是什么？——我的理想职业是医生。</li>
+      <li>我喜欢你。／你喜欢我吗？</li>
+      <li>他喜欢踢足球，她喜欢弹吉他。</li>
+      <li>我不喜欢恐怖片，我喜欢动画片。</li>
+      <li>你空闲时间喜欢做什么？——我喜欢听古典音乐和读小说。</li>
+      <li>我的工作很有意思，但是有点累，而且离家远。</li>
+      <li>护士照顾病人，药剂师在药房卖药。</li>
+    </ol>
+  </div>
+</div>
+
+<h3 class="page-break">答案</h3>
+<div class="ans two-col">
+  <ol>
+    <li class="it">la cameri`era</li>
+    <li class="it">la pittr`ice</li>
+    <li class="it">la dottor`essa</li>
+    <li class="it">la vigil`essa</li>
+    <li class="it">la farmac`ista</li>
+    <li class="it">la ristoratr`ice</li>
+    <li class="it">la student`essa</li>
+    <li class="it">l'ingegn`era</li>
+    <li class="it">la professor`essa</li>
+    <li class="it">la scrittr`ice</li>
+    <li class="it">lo</li>
+    <li class="it">un'</li>
+    <li class="it">×</li>
+    <li class="it">la</li>
+    <li class="it">uno</li>
+    <li class="it">m`edico · l`eggere · l`avorano · pall`avolo</li>
+    <li class="it">farmac`ia · f`abbrica · diff`icile · pi`acciono</li>
+  </ol>
+  <ol start="18">
+    <li class="it">pi`ace</li>
+    <li class="it">pi`acciono</li>
+    <li class="it">pi`ace</li>
+    <li class="it">vi pi`acciono</li>
+    <li class="it">pi`acciono</li>
+    <li class="it">pi`ace（动词原形 → 单数）</li>
+    <li class="it">pi`acciono（两个名词 → 复数）</li>
+    <li class="it">pi`ace</li>
+    <li class="it">Che lav`oro fai? — F`accio l'infermi`era. / S`ono un'infermi`era. / Lav`oro come infermi`era.</li>
+    <li class="it">Qual è il tuo lav`oro ide`ale? — Il mio lav`oro ide`ale è il m`edico.</li>
+    <li class="it">Mi pi`aci. / Ti pi`accio?</li>
+    <li class="it">Gli pi`ace gioc`are a c`alcio, le pi`ace suon`are la chit`arra.</li>
+    <li class="it">Non mi pi`acciono i film horror, mi pi`acciono i film di animazi`one.</li>
+    <li class="it">C`osa ti pi`ace f`are nel t`empo l`ibero? — Mi pi`ace ascolt`are la m`usica cl`assica e l`eggere i rom`anzi.</li>
+    <li class="it">Il mio lav`oro è m`olto interess`ante, ma un po' fatic`oso, ed è lont`ano da c`asa.</li>
+    <li class="it">L'infermi`era ass`iste i pazi`enti, il farmac`ista v`ende le medic`ine in farmac`ia.</li>
+  </ol>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap">© 2026 Richard Wang · Grazie per la visita!</div></footer>
+<script>
+(function () {
+  var MARK = String.fromCharCode(96);
+  function textNodes() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var found = [];
+    while (walker.nextNode()) {
+      var n = walker.currentNode;
+      if (n.parentNode.nodeName !== "SCRIPT" && n.nodeValue.indexOf(MARK) !== -1) found.push(n);
+    }
+    return found;
+  }
+  var nodes = textNodes();
+  nodes.forEach(function (node) {
+    var frag = document.createDocumentFragment();
+    var parts = node.nodeValue.split(/`([AEIOUaeiou])/);
+    for (var i = 0; i < parts.length; i++) {
+      if (i % 2 === 0) {
+        if (parts[i]) frag.appendChild(document.createTextNode(parts[i]));
+      } else {
+        var s = document.createElement("span");
+        s.className = /[iI]/.test(parts[i]) ? "st si" : "st";
+        s.textContent = parts[i];
+        frag.appendChild(s);
+      }
+    }
+    node.parentNode.replaceChild(frag, node);
+  });
+  if (textNodes().length) {
+    document.body.insertAdjacentHTML("afterbegin", '<p style="color:red;font-weight:bold">重音标记残留：有反引号没被替换</p>');
+  }
+})();
+</script>
+</body>
+</html>
