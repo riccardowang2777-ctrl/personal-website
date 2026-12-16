@@ -166,6 +166,37 @@ html.no-js .reveal{opacity:1;transform:none}
 @keyframes sweep{to{transform:scaleX(1)}}
 @keyframes fadein{to{opacity:1}}
 
+/* ---------- personal hero: Richard first ---------- */
+.me{min-height:calc(100vh - 44px);min-height:calc(100svh - 44px);display:flex;align-items:center;text-align:center;padding:64px 0 104px;position:relative;background:var(--canvas)}
+.me .wrap{width:100%}
+.avatar{width:124px;height:124px;margin:0 auto 32px;border-radius:9999px;padding:3px;
+  background:conic-gradient(from 210deg,#009246 0 33.3%,#e8e8ed 0 66.6%,#ce2b37 0)}
+.avatar span{display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;border:4px solid var(--canvas);
+  background:var(--parchment);font-family:var(--display);font-size:42px;font-weight:600;letter-spacing:-1px;color:var(--ink)}
+.me-name{font-family:var(--display);font-size:clamp(52px,11vw,112px);font-weight:700;line-height:1;letter-spacing:-.025em;margin:0}
+.me-alias{font-size:clamp(21px,3vw,28px);line-height:1.2;color:var(--ink-48);margin:16px 0 22px;letter-spacing:-.2px}
+.me-alias em{font-style:italic;color:var(--ink)}
+.me .lead{color:var(--ink-80)}
+.scroll-cue{position:absolute;bottom:28px;left:50%;margin-left:-13px;width:26px;height:40px;border:2px solid var(--ink-48);border-radius:14px;opacity:.55}
+.scroll-cue::after{content:"";position:absolute;top:7px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--ink-48);
+  animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+@media (max-height:560px){.scroll-cue{display:none}}
+/* light cards for the about tile */
+.card.lite{background:var(--canvas);color:var(--ink);border:1px solid var(--hairline);transition:border-color .2s,transform .15s}
+.card.lite p{color:var(--ink-48)}
+.card.lite .icon{background:var(--parchment)}
+.card.lite .soon{color:var(--ink-48);border-color:var(--hairline)}
+a.card.lite:hover{text-decoration:none;border-color:var(--blue)}
+a.card.lite:active{transform:scale(.98)}
+.card .go{display:inline-block;margin-top:14px;font-size:14px;color:var(--blue)}
+/* the notes band is secondary: smaller and quieter */
+.tile.sm{padding:64px 0 56px}
+.tile-title.sm{font-size:28px;line-height:1.14}
+.muted{color:var(--ink-48);margin:0}
+.tile.light .chip{background:var(--parchment)}
+.tile.sm .marquee{margin-top:36px}
+
 /* ---------- small screens & reduced motion ---------- */
 @media (max-width:560px){
   .nav{gap:14px}
