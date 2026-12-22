@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>住宅、地点与情态动词背诵清单 · Richard Wang</title>
+<link rel="stylesheet" href="/style.css">
+<!--
+  重音标记写法：在重读元音前加一个反引号 `，例如 appartam`ento、`abito。
+  页面加载时由文末脚本把它换成红色小撇（.st）。词尾书面重音（è、università）直接照常写。
+  冠词、介词、代词、连词等虚词和单音节词不标；外来词（computer、bar、single…）不标。
+-->
+<style>
+  @page { size: A4; margin: 13mm 14mm 13mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-family: "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.62;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+  .doc-header {
+    border-bottom: 2.5px solid #0f172a;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+  }
+  .doc-header h1 { font-size: 15.5pt; color: #0f172a; margin: 0 0 2px 0; }
+  .doc-header .sub { font-size: 8.8pt; color: #475569; }
+  .legend { font-size: 8.5pt; display: flex; gap: 6px; white-space: nowrap; flex-shrink: 0; }
+  .tag-in { background: #dbeafe; color: #1e40af; padding: 0 5px; border-radius: 3px; font-weight: 600; font-size: 8pt; }
+  .tag-ex { background: #f3e8ff; color: #6b21a8; padding: 0 5px; border-radius: 3px; font-weight: 600; font-size: 8pt; }
+  .tag-tpl { background: #dcfce7; color: #166534; padding: 0 5px; border-radius: 3px; font-weight: 600; font-size: 8pt; }
+  .tag-warn { background: #ffedd5; color: #9a3412; padding: 0 5px; border-radius: 3px; font-weight: 600; font-size: 8pt; }
+
+  h2 {
+    font-size: 11.4pt;
+    color: #0f172a;
+    background: #f1f5f9;
+    border-left: 4px solid #0f172a;
+    padding: 3.5px 9px;
+    margin: 12px 0 6px 0;
+    break-after: avoid;
+  }
+  h3 { font-size: 10pt; color: #1e293b; margin: 8px 0 4px 0; break-after: avoid; }
+  h4 { font-size: 9.4pt; color: #334155; margin: 6px 0 3px 0; break-after: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 7px 0; font-size: 9.2pt; }
+  tr { break-inside: avoid; }
+  th, td { border: 1px solid #cbd5e1; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; font-weight: 600; color: #0f172a; }
+  td.zh { color: #475569; }
+  .callout-info, .callout-warn, .callout-green {
+    padding: 5px 9px;
+    margin: 5px 0 8px 0;
+    font-size: 9.1pt;
+    break-inside: avoid;
+  }
+  .callout-info { background: #f8fafc; border: 1px solid #cbd5e1; border-left: 3.5px solid #2563eb; }
+  .callout-warn { background: #fff7ed; border: 1px solid #fed7aa; border-left: 3.5px solid #ea580c; }
+  .callout-green { background: #f0fdf4; border: 1px solid #bbf7d0; border-left: 3.5px solid #16a34a; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .two-col > div { min-width: 0; }
+  ul { margin: 3px 0 6px 0; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .avoid-break { break-inside: avoid; }
+  .page-break { break-before: page; }
+  .it { font-weight: 600; color: #0f172a; }
+  .wrong { color: #b91c1c; text-decoration: line-through; }
+  .right { color: #15803d; font-weight: 600; }
+  .key { color: #1d4ed8; font-weight: 700; }
+  .grp { background: #f1f5f9; font-weight: 600; color: #334155; font-size: 8.8pt; }
+
+  /* 红色小撇：标在重读元音正上方 */
+  .st { position: relative; }
+  .st::after {
+    content: "\2019";
+    position: absolute;
+    left: 50%;
+    top: -0.3em;
+    transform: translateX(-45%);
+    color: #dc2626;
+    font-weight: 800;
+    font-size: 1.05em;
+    line-height: 1;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+  }
+  .st.si::after { top: -0.46em; }
+  .demo .st::after { font-size: 1.2em; }
+
+  .quiz ol { padding-left: 20px; margin: 2px 0 6px 0; }
+  .quiz li { margin: 3px 0; }
+  .blank { display: inline-block; min-width: 70px; border-bottom: 1px solid #64748b; }
+  .ans { font-size: 9pt; }
+  .ans li { margin: 1px 0; }
+</style>
+<style>
+@media screen{
+ body{font-size:16px;background:#fff;letter-spacing:normal;line-height:1.62}
+ .note{max-width:960px;margin:0 auto;padding:32px 20px 48px}
+ .note table{font-size:15px}
+ .note .callout-info,.note .callout-warn,.note .callout-green{font-size:15px;border-radius:8px}
+ .note h2{font-size:20px;border-radius:0 6px 6px 0;margin-top:28px}
+ .note h3{font-size:17px}.note h4{font-size:16px}
+ .doc-header h1{font-size:26px}.doc-header .sub{font-size:14px}
+ .legend{font-size:13px}.tag-in,.tag-ex,.tag-tpl,.tag-warn{font-size:12px}
+ .ans{font-size:15px}
+}
+@media screen and (max-width:720px){
+ .two-col{grid-template-columns:1fr}
+ .doc-header{flex-direction:column;align-items:flex-start}
+ .note table{display:block;overflow-x:auto}
+}
+@media print{.site-head,.site-foot{display:none}}
+</style>
+</head>
+<body>
+<header class="site-head"><div class="wrap"><a class="brand" href="/"><span class="flag"><i></i><i></i><i></i></span><span class="txt">Richard Wang</span></a><div class="head-right"><nav class="nav"><a href="/">首页</a><a href="/italiano.html" class="on">意大利语笔记</a></nav></div></div></header>
+<main class="note">
+
+<div class="doc-header">
+  <div>
+    <h1>住宅、地点与情态动词背诵清单</h1>
+    <div class="sub">范围：第 10 周语法课件（地点前置词、情态动词、邀请）+ 口语课第 19–20 课（序数词）及作业 + 口语课第 21 课（Ventunesima lezione：住宅与房间）</div>
+  </div>
+  <div class="legend">
+    <span class="tag-in">课内</span>
+    <span class="tag-ex">拓展</span>
+    <span class="tag-tpl">句型</span>
+    <span class="tag-warn">易错</span>
+  </div>
+</div>
+
+<div class="callout-info demo">
+  <strong>重音怎么看：</strong>红色小撇表示这个元音重读，例如 <span class="it">appartam`ento · monoloc`ale · `abito · p`ossono · v`ogliono</span>。红撇只帮你读，<strong>考试照常拼写、不写红撇</strong>。
+  黑色的 <span class="it">è、può、città、età、già、perché</span> 是正式拼写里的重音符号，<strong>漏写算错</strong>。
+  冠词、介词、代词等虚词和单音节词不标；外来词（computer、bar、single…）也不标。
+  <span class="tag-ex">拓展</span> 是课件以外补充的常用说法，先背课内。
+</div>
+
+<!-- ==================== 一、住宅 ==================== -->
+<h2>一、住宅 Le abitazi`oni（第 21 课）</h2>
+
+<div class="two-col">
+  <div>
+    <h3>1.1 住宅类型 In che t`ipo di c`asa `abiti?</h3>
+    <table>
+      <tr><th style="width:46%">意大利语</th><th>中文</th></tr>
+      <tr><td class="it">la c`asa</td><td class="zh">家；房子</td></tr>
+      <tr><td class="it">la v`illa</td><td class="zh">别墅</td></tr>
+      <tr><td class="it">l'appartam`ento</td><td class="zh">套房、公寓</td></tr>
+      <tr><td class="it">il monoloc`ale</td><td class="zh">一居室套房（<span class="key">mono-</span> 一）</td></tr>
+      <tr><td class="it">il biloc`ale</td><td class="zh">两居室套房（<span class="key">bi-</span> 二）</td></tr>
+      <tr><td class="it">il triloc`ale</td><td class="zh">三居室套房（<span class="key">tri-</span> 三）</td></tr>
+      <tr><td class="it">il grattaci`elo</td><td class="zh">摩天大楼</td></tr>
+      <tr><td class="it">l'edif`icio</td><td class="zh">建筑物、大厦</td></tr>
+      <tr><td class="it">il condom`inio</td><td class="zh">楼房（公寓楼）</td></tr>
+      <tr><td class="it">il pal`azzo</td><td class="zh">楼房</td></tr>
+      <tr><td class="it">l'all`oggio</td><td class="zh">住宿、住处</td></tr>
+      <tr><td class="it">il dormit`orio</td><td class="zh">宿舍</td></tr>
+      <tr><td colspan="2" class="grp"><span class="tag-ex">拓展</span> 楼里常用</td></tr>
+      <tr><td class="it">il pi`ano / il pi`ano t`erra</td><td class="zh">楼层 / 地面那一层</td></tr>
+      <tr><td class="it">l'ascens`ore · le sc`ale</td><td class="zh">电梯 · 楼梯</td></tr>
+      <tr><td class="it">in aff`itto</td><td class="zh">租的（`Abito in un biloc`ale in aff`itto.）</td></tr>
+    </table>
+  </div>
+  <div>
+    <h3>1.2 房间 Le st`anze</h3>
+    <table>
+      <tr><th style="width:50%">意大利语</th><th>中文</th></tr>
+      <tr><td class="it">l'ingr`esso</td><td class="zh">玄关</td></tr>
+      <tr><td class="it">la c`amera da l`etto</td><td class="zh">卧室</td></tr>
+      <tr><td class="it">la cuc`ina</td><td class="zh">厨房</td></tr>
+      <tr><td class="it">il soggi`orno / il sal`one / il sal`otto</td><td class="zh">客厅（三个都行）</td></tr>
+      <tr><td class="it">il b`agno</td><td class="zh">卫生间</td></tr>
+      <tr><td class="it">lo st`udio</td><td class="zh">书房</td></tr>
+      <tr><td class="it">il balc`one</td><td class="zh">阳台</td></tr>
+      <tr><td class="it">la terr`azza</td><td class="zh">露台</td></tr>
+      <tr><td class="it">il giard`ino</td><td class="zh">花园</td></tr>
+    </table>
+    <div class="callout-warn">
+      <span class="tag-warn">易错</span>
+      <ul>
+        <li><span class="it">lo st`udio</span>：s + 辅音开头，用 lo；<span class="it">lo st`udio m`edico</span> 是“诊所”，单说 <span class="it">lo st`udio</span> 在家里是“书房”。</li>
+        <li><span class="it">la c`amera da l`etto</span>：介词是 <span class="key">da</span>（表示用途），不是 di。</li>
+        <li><span class="it">l'ingr`esso, l'appartam`ento, l'edif`icio, l'all`oggio</span>：都是阳性，复数 <span class="it">gli ingr`essi, gli appartam`enti</span>。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<h3>1.3 形容房子 Com'è la tua c`asa?</h3>
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th>👍</th><th>中文</th><th>👎</th><th>中文</th></tr>
+      <tr><td class="it">gr`ande</td><td class="zh">大的</td><td class="it">p`iccolo/a</td><td class="zh">小的</td></tr>
+      <tr><td class="it">b`ello/a</td><td class="zh">漂亮的</td><td class="it">br`utto/a</td><td class="zh">难看的</td></tr>
+      <tr><td class="it">arred`ato/a</td><td class="zh">有家具的</td><td class="it">non arred`ato/a</td><td class="zh">没有家具的</td></tr>
+      <tr><td class="it">lumin`oso/a</td><td class="zh">明亮的</td><td class="it">b`uio/a</td><td class="zh">黑暗的</td></tr>
+      <tr><td class="it">nu`ovo/a</td><td class="zh">新的</td><td class="it">v`ecchio/a</td><td class="zh">旧的</td></tr>
+      <tr><td class="it">mod`erno/a</td><td class="zh">现代的</td><td class="it">ant`ico/a</td><td class="zh">古老的</td></tr>
+    </table>
+  </div>
+  <div class="callout-warn" style="margin-top:4px">
+    <span class="tag-warn">易错</span> 形容词跟名词变：
+    <ul>
+      <li><span class="it">la c`asa è lumin<span class="key">`osa</span></span>，<span class="it">il biloc`ale è lumin<span class="key">`oso</span></span>，<span class="it">l'appartam`ento è nu<span class="key">`ovo</span></span>（阳性！）。</li>
+      <li>-e 结尾的 <span class="it">gr`ande</span> 阴阳同形：<span class="it">la c`asa / il sal`one è gr`ande</span>。</li>
+      <li>复数：<span class="it">le st`anze s`ono lumin`ose</span>，<span class="it">gli appartam`enti s`ono v`ecchi</span>。</li>
+      <li><span class="it">un po'</span> 撇号不能丢：<span class="it">un po' p`iccola</span> 有点小。</li>
+    </ul>
+  </div>
+</div>
+
+<h3>1.4 问答：住在哪、住什么样的房子</h3>
+<table>
+  <tr><th style="width:33%">问</th><th style="width:42%">答</th><th>说明</th></tr>
+  <tr><td class="it">In che t`ipo di c`asa `abiti?</td><td class="it">`Abito in un appartam`ento, al quattordic`esimo pi`ano di un grattaci`elo!</td><td class="zh">课件原句。“14°”读 quattordic`esimo，见第二部分</td></tr>
+  <tr><td class="it">D`ove `abiti?</td><td class="it">`Abito a Shanghai, in un dormit`orio dell'università.</td><td class="zh">城市用 a，见第三部分</td></tr>
+  <tr><td class="it">Com'è la tua c`asa?</td><td class="it">La mia c`asa è b`ella, lumin`osa e nu`ova, ma un po' p`iccola.</td><td class="zh">课件原句</td></tr>
+  <tr><td class="it">Qu`ante e qu`ali st`anze ci s`ono nella tua c`asa?</td><td class="it">Nella mia c`asa ci s`ono qu`attro st`anze: il soggi`orno, la c`amera da l`etto, il b`agno e la cuc`ina.</td><td class="zh">课件原句。ci s`ono 有（复数）</td></tr>
+  <tr><td class="it">C'è un balc`one?</td><td class="it">Sì, c'è un balc`one. / No, non c'è il balc`one, ma c'è un giard`ino.</td><td class="zh">c'è 有（单数）</td></tr>
+  <tr><td class="it">A che pi`ano `abiti?</td><td class="it">`Abito al t`erzo pi`ano.</td><td class="zh"><span class="tag-ex">拓展</span> 住几楼？a + il = al</td></tr>
+</table>
+
+<div class="two-col avoid-break">
+  <div>
+    <table>
+      <tr><th></th><th class="it">abit`are 住</th><th></th><th class="it">abit`are 住</th></tr>
+      <tr><td>io</td><td class="it">`abito</td><td>noi</td><td class="it">abiti`amo</td></tr>
+      <tr><td>tu</td><td class="it">`abiti</td><td>voi</td><td class="it">abit`ate</td></tr>
+      <tr><td>lui / lei</td><td class="it">`abita</td><td>loro</td><td class="it">`abitano</td></tr>
+    </table>
+    <div class="callout-warn" style="margin-top:0"><span class="tag-warn">易错</span> <span class="it">`abito, `abiti, `abita, `abitano</span> 重音都在第一个 a 上，不读成 ab<u>i</u>to。</div>
+  </div>
+  <div class="callout-green" style="margin-top:4px">
+    <span class="tag-tpl">句型</span> <strong>c'è / ci s`ono</strong>：后面的东西决定用哪个
+    <ul>
+      <li><span class="it"><span class="key">c'è</span> + 单数</span>：<span class="it">Nel mio appartam`ento c'è un b`agno.</span></li>
+      <li><span class="it"><span class="key">ci s`ono</span> + 复数 / 几样东西</span>：<span class="it">Ci s`ono due c`amere da l`etto.</span><br><span class="it">In uff`icio ci s`ono una scrivan`ia, un computer e una s`edia.</span>（语法课件）</li>
+      <li>问“有几个”：<span class="it">Qu`ante st`anze ci s`ono?</span> 问“有哪些”：<span class="it">Qu`ali st`anze ci s`ono?</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ==================== 二、序数词 ==================== -->
+<h2>二、序数词 I n`umeri ordin`ali（第 19–20 课 + 作业）</h2>
+
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th style="width:14%"></th><th>1–10：单独背</th><th style="width:14%"></th><th>11–20：去尾元音 + -esimo</th></tr>
+      <tr><td>1°</td><td class="it">pr`imo/a</td><td>11°</td><td class="it">undic<span class="key">`esimo</span>/a</td></tr>
+      <tr><td>2°</td><td class="it">sec`ondo/a</td><td>12°</td><td class="it">dodic<span class="key">`esimo</span>/a</td></tr>
+      <tr><td>3°</td><td class="it">t`erzo/a</td><td>13°</td><td class="it">tredic<span class="key">`esimo</span>/a</td></tr>
+      <tr><td>4°</td><td class="it">qu`arto/a</td><td>14°</td><td class="it">quattordic<span class="key">`esimo</span>/a</td></tr>
+      <tr><td>5°</td><td class="it">qu`into/a</td><td>15°</td><td class="it">quindic<span class="key">`esimo</span>/a</td></tr>
+      <tr><td>6°</td><td class="it">s`esto/a</td><td>16°</td><td class="it">sedic<span class="key">`esimo</span>/a</td></tr>
+      <tr><td>7°</td><td class="it">s`ettimo/a</td><td>17°</td><td class="it">diciassett<span class="key">`esimo</span>/a</td></tr>
+      <tr><td>8°</td><td class="it">ott`avo/a</td><td>18°</td><td class="it">diciott<span class="key">`esimo</span>/a</td></tr>
+      <tr><td>9°</td><td class="it">n`ono/a</td><td>19°</td><td class="it">diciannov<span class="key">`esimo</span>/a</td></tr>
+      <tr><td>10°</td><td class="it">d`ecimo/a</td><td>20°</td><td class="it">vent<span class="key">`esimo</span>/a</td></tr>
+    </table>
+  </div>
+  <div>
+    <div class="callout-green" style="margin-top:4px">
+      <span class="tag-tpl">规则</span> 从 11° 起：<strong>基数词去掉最后一个元音 + -esimo</strong>
+      <ul>
+        <li><span class="it">dici`otto → diciott- + esimo = diciott`esimo</span>（课件例子）</li>
+        <li><span class="it">vent`uno → ventun`esimo</span>（21°）· <span class="it">trentac`inque → trentacinqu`esimo</span>（35°）</li>
+        <li><span class="it">quarantaqu`attro → quarantaquattr`esimo</span>（44°）· <span class="it">novant`otto → novantott`esimo</span>（98°）</li>
+      </ul>
+    </div>
+    <div class="callout-warn">
+      <span class="tag-warn">易错</span> <strong>-sei、-tré 结尾的不去元音</strong>（作业里的 ATTENZIONE）：
+      <ul>
+        <li><span class="it">26° ventisei`esimo · 36° trentasei`esimo · 66° sessantasei`esimo</span></li>
+        <li><span class="it">23° ventitre`esimo · 33° trentatre`esimo</span>（tré 的重音符号去掉）</li>
+      </ul>
+    </div>
+    <div class="callout-warn">
+      <span class="tag-warn">易错</span> 序数词是形容词，<strong>跟名词变性数</strong>：
+      <ul>
+        <li><span class="it">il pr<span class="key">imo</span> pi`ano</span> 一楼（pi`ano 是阳性）　<span class="it">la pr<span class="key">ima</span> c`asa</span> 第一套房子</li>
+        <li><span class="it">È la pr`ima v`olta che gi`oco a basket.</span> 这是我第一次打篮球。</li>
+        <li>作业课件上的 <span class="wrong">al prima piano</span> 是笔误，应写 <span class="right">al primo piano</span>。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<div class="callout-info">
+  <span class="tag-ex">拓展</span> <strong>楼层的说法和中国不一样：</strong>意大利把地面那层叫 <span class="it">il pi`ano t`erra</span>，往上一层才是 <span class="it">il pr`imo pi`ano</span>（中国说的二楼）。课件把 primo piano 译成“一楼”，考试按课件答即可，去意大利租房时要留意。写法：<span class="it">14° pi`ano = il quattordic`esimo pi`ano</span>，阴性写 <span class="it">1ª = pr`ima</span>。
+</div>
+
+<!-- ==================== 三、地点前置词 ==================== -->
+<h2>三、地点前置词 a / da / in（第 10 周语法）</h2>
+
+<div class="callout-info">
+  <strong>先记总规律：</strong><span class="it">a / in</span> + 地点，一般<strong>不加冠词</strong>（<span class="it">a Mil`ano, in C`ina, in bibliot`eca</span>）；地点被<strong>特指</strong>（后面有 di…、物主形容词等修饰）或是<strong>复数国名</strong>时，才用缩合前置词（<span class="it">nella bibliot`eca di R`oma, negli St`ati Un`iti</span>）。<span class="it">da</span> 表示“去某人那里 / 从某地来”。
+</div>
+
+<h3>3.1 缩合前置词（前置词遇到定冠词要合成一个词）</h3>
+<table>
+  <tr><th></th><th class="it">il</th><th class="it">lo</th><th class="it">la</th><th class="it">l'</th><th class="it">i</th><th class="it">gli</th><th class="it">le</th></tr>
+  <tr><td class="it">a</td><td class="it">al</td><td class="it">allo</td><td class="it">alla</td><td class="it">all'</td><td class="it">ai</td><td class="it">agli</td><td class="it">alle</td></tr>
+  <tr><td class="it">da</td><td class="it">dal</td><td class="it">dallo</td><td class="it">dalla</td><td class="it">dall'</td><td class="it">dai</td><td class="it">dagli</td><td class="it">dalle</td></tr>
+  <tr><td class="it">in</td><td class="it">nel</td><td class="it">nello</td><td class="it">nella</td><td class="it">nell'</td><td class="it">nei</td><td class="it">negli</td><td class="it">nelle</td></tr>
+</table>
+<div class="callout-warn"><span class="tag-warn">易错</span> <span class="it">in</span> 缩合后变成 <span class="key">ne-</span>：<span class="it">in + il = <span class="key">nel</span></span>，不是 <span class="wrong">inl</span>；<span class="it">a</span>、<span class="it">da</span> 缩合时 l 要双写：<span class="it">a<span class="key">ll</span>a, da<span class="key">ll</span>o</span>（只有 al、dal 单写）。</div>
+
+<h3>3.2 DA：去某人那里 / 去某人家</h3>
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th colspan="2"><span class="it">da</span>（不加冠词）</th></tr>
+      <tr><td class="zh" style="width:34%">① 代词</td><td class="it">Dom`ani L`aura vi`ene da me per guard`are un film.</td></tr>
+      <tr><td class="zh">② 人名</td><td class="it">V`ado da Matt`ia stas`era.</td></tr>
+      <tr><td class="zh">③ 物主形容词 + <strong>单数</strong>亲属</td><td class="it">L`uca va da sua sor`ella `oggi pomer`iggio.<br>V`ado da mia sor`ella.</td></tr>
+    </table>
+  </div>
+  <div>
+    <table>
+      <tr><th colspan="2"><span class="it">dal / dallo / dalla…</span>（缩合）</th></tr>
+      <tr><td class="zh" style="width:34%">① 职业</td><td class="it">dal dott`ore / dallo psic`ologo / dal dent`ista<br>dalla dottor`essa</td></tr>
+      <tr><td class="zh">② 物主形容词 + <strong>复数</strong>亲属</td><td class="it">V`ado dai miei n`onni `oggi.<br>V`ado dalle mie sor`elle.</td></tr>
+      <tr><td class="zh">③ 特指的人</td><td class="it">V`ado dalla mia am`ica Mar`ia dom`ani.</td></tr>
+    </table>
+  </div>
+</div>
+<div class="callout-green">
+  <span class="tag-tpl">句型</span> <span class="it">Da chi vai stas`era?</span> 你今晚去谁那儿？—— <span class="it">V`ado da M`arta. / V`ado dalla mia am`ica M`arta.</span><br>
+  <span class="it">Ho mal di d`enti! D`evo and`are dal dent`ista.</span> 我牙疼！得去看牙医。　<span class="it">Ho l'influ`enza: d`evo and`are dalla dottor`essa.</span> 我得了流感，得去看医生。
+</div>
+
+<h3>3.3 A：城市、小岛、某些固定场所</h3>
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th colspan="2"><span class="it">a</span>（不加冠词）</th></tr>
+      <tr><td class="zh" style="width:30%">① 城市</td><td class="it">V`ado a Mil`ano. / `Abito a R`oma.</td></tr>
+      <tr><td class="zh">② 小岛</td><td class="it">Mia m`amma vu`ole and`are a C`apri.</td></tr>
+      <tr><td class="zh">③ 固定的几个</td><td class="it">a c`asa 家 · a sc`uola 学校 · a te`atro 剧院 · a l`etto 床<br>Luc`ia va a sc`uola alle n`ove t`utte le matt`ine.</td></tr>
+      <tr><td class="zh">④ + 动词原形</td><td class="it">Andi`amo a mangi`are una p`izza. / V`ado a c`orrere.</td></tr>
+    </table>
+  </div>
+  <div>
+    <table>
+      <tr><th colspan="2"><span class="it">al / allo / alla / all'…</span>（缩合）</th></tr>
+      <tr><td class="zh" style="width:30%">① 一些商店、场所</td><td class="it">al supermerc`ato 超市 · al c`inema 电影院<br>al bar 咖啡馆 · allo st`adio 体育馆<br>alla p`osta 邮局 · alla stazi`one 火车站<br>al neg`ozio di sc`arpe 鞋店<br>al neg`ozio di vest`iti 衣服店<br>all'università 大学</td></tr>
+      <tr><td class="zh">② 特指的地点</td><td class="it">V`ado alla sc`uola element`are / alla sc`uola itali`ana.</td></tr>
+    </table>
+  </div>
+</div>
+<div class="callout-green">
+  <span class="tag-tpl">句型</span> <span class="it">V`ado al supermerc`ato.　Vol`ete and`are al c`inema?　Mio p`adre lav`ora al supermerc`ato.　Ricc`ardo st`udia all'università.　V`ado a ved`ere la part`ita di c`alcio allo st`adio.</span>
+</div>
+
+<h3>3.4 IN：大地点、某些特定场所</h3>
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th colspan="2"><span class="it">in</span>（不加冠词）</th></tr>
+      <tr><td class="zh" style="width:30%">① 大洲</td><td class="it">V`ado in Eur`opa quest'est`ate.</td></tr>
+      <tr><td class="zh">② 国家</td><td class="it">M`arco vu`ole and`are in C`ina. / in It`alia</td></tr>
+      <tr><td class="zh">③ 大岛</td><td class="it">Andi`amo in Sard`egna. / in Sic`ilia</td></tr>
+      <tr><td class="zh">④ <strong>-ia</strong> 结尾的地点</td><td class="it">Il fruttiv`endolo lav`ora in frutter`ia.<br>in farmac`ia · in panetter`ia · in cartoler`ia 文具店</td></tr>
+      <tr><td class="zh">⑤ <strong>-teca</strong> 结尾的地点</td><td class="it">Gli stud`enti st`udiano in bibliot`eca.<br>in discot`eca 迪厅</td></tr>
+      <tr><td class="zh">⑥ 其他</td><td class="it">in b`anca 银行 · in pisc`ina 游泳馆 · in uff`icio 办公室<br>in chi`esa 教堂 · in c`entro 市中心 · in perifer`ia 郊区</td></tr>
+    </table>
+  </div>
+  <div>
+    <table>
+      <tr><th colspan="2"><span class="it">nel / nella / negli…</span>（缩合）</th></tr>
+      <tr><td class="zh" style="width:30%">① 特指的地点</td><td class="it">nella bibliot`eca di R`oma<br>nell'uff`icio di Gi`anni<br>nel Du`omo di Mil`ano<br>V`ado nella farmac`ia di mia z`ia.</td></tr>
+      <tr><td class="zh">② 复数形式的国名</td><td class="it">negli St`ati Un`iti 美国<br>nei Pa`esi B`assi 荷兰<br>nelle Filipp`ine 菲律宾</td></tr>
+    </table>
+    <div class="callout-warn">
+      <span class="tag-warn">易错</span> 同一类地方，a / in 要分开记：<span class="it"><span class="key">al</span> supermerc`ato, <span class="key">al</span> bar, <span class="key">alla</span> p`osta</span>，但 <span class="it"><span class="key">in</span> farmac`ia, <span class="key">in</span> bibliot`eca, <span class="key">in</span> b`anca</span>。城市用 a，国家用 in：<span class="it">V`ado <span class="key">a</span> R`oma, <span class="key">in</span> It`alia.</span>
+    </div>
+  </div>
+</div>
+<div class="callout-green">
+  <span class="tag-tpl">句型</span> <span class="it">D`ove vai `oggi pomer`iggio / stas`era / d'est`ate?</span> 你今天下午 / 今晚 / 夏天去哪？<br>
+  —— <span class="it">V`ado a Mil`ano. / V`ado a sc`uola. / V`ado a c`orrere. / V`ado al neg`ozio di… / V`ado in C`ina. / V`ado in Eur`opa, in It`alia, in Sic`ilia. / V`ado nella farmac`ia di mia z`ia.</span>
+</div>
+
+<h3>3.5 还要记住的三个搭配</h3>
+<table>
+  <tr><th style="width:24%">搭配</th><th style="width:20%">意思</th><th>课件例句</th></tr>
+  <tr><td class="it">part`ire <span class="key">per</span> + 地点</td><td class="zh">动身、出发去某地</td><td class="it">Dom`ani p`arto per Shanghai. / Dom`ani p`arto per la C`ina. / A sett`embre p`arto per il Giapp`one.</td></tr>
+  <tr><td class="it">ven`ire <span class="key">da</span> + 地点</td><td class="zh">从某地来</td><td class="it">V`engo dall'It`alia, da Fir`enze. / Luc`ia, v`engo da te dom`ani? / Wang Lin vi`ene dagli St`ati Un`iti, da New York.</td></tr>
+  <tr><td class="it">`essere <span class="key">di</span> + 地点</td><td class="zh">来自某地、是某地人</td><td class="it">Io s`ono di Mil`ano. / Lor`enzo è di R`oma.</td></tr>
+</table>
+<div class="callout-warn"><span class="tag-warn">易错</span> 国家前的冠词跟着前置词走：<span class="it">in It`alia</span> 不加冠词，但 <span class="it">da + l'It`alia = <span class="key">dall'</span>It`alia</span>、<span class="it">per <span class="key">la</span> C`ina</span> 要加；城市都不加：<span class="it">da Fir`enze, per Shanghai, di R`oma</span>。</div>
+
+<!-- ==================== 四、情态动词 ==================== -->
+<h2>四、情态动词 pot`ere / vol`ere / dov`ere / sap`ere（第 10 周语法）</h2>
+
+<div class="callout-green">
+  <span class="tag-tpl">句型</span> 情态动词 + <strong>动词原形</strong>，中间不加介词：<span class="it">V`oglio and`are al c`inema.</span>　<span class="wrong">Voglio di andare</span>　<span class="wrong">Voglio a andare</span><br>
+  也可以直接加名词：<span class="it">V`oglio un caffè.</span>　否定 non 放在情态动词前：<span class="it">Non p`osso ven`ire.</span>
+</div>
+
+<table>
+  <tr><th></th><th class="it">pot`ere 能够、可以</th><th class="it">vol`ere 想要</th><th class="it">dov`ere 必须、应该</th><th class="it">sap`ere 知道、会</th></tr>
+  <tr><td>io</td><td class="it">p`osso</td><td class="it">v`oglio</td><td class="it">d`evo</td><td class="it">so</td></tr>
+  <tr><td>tu</td><td class="it">pu`oi</td><td class="it">vu`oi</td><td class="it">d`evi</td><td class="it">sai</td></tr>
+  <tr><td>lui / lei / Lei</td><td class="it">può</td><td class="it">vu`ole</td><td class="it">d`eve</td><td class="it">sa</td></tr>
+  <tr><td>noi</td><td class="it">possi`amo</td><td class="it">vogli`amo</td><td class="it">dobbi`amo</td><td class="it">sappi`amo</td></tr>
+  <tr><td>voi</td><td class="it">pot`ete</td><td class="it">vol`ete</td><td class="it">dov`ete</td><td class="it">sap`ete</td></tr>
+  <tr><td>loro</td><td class="it">p`ossono</td><td class="it">v`ogliono</td><td class="it">d`evono</td><td class="it">s`anno</td></tr>
+</table>
+<div class="callout-warn">
+  <span class="tag-warn">易错</span>
+  <ul>
+    <li><span class="it">può</span> 词尾有重音符号，漏写算错；<span class="it">so, sai, sa</span> 不加。</li>
+    <li>noi 形式里的双写：<span class="it">do<span class="key">bb</span>i`amo, sa<span class="key">pp</span>i`amo, po<span class="key">ss</span>i`amo</span>；<span class="it">vo<span class="key">gl</span>i`amo</span> 是 gli 不是 li。</li>
+    <li>loro 形式重音靠前：<span class="it">p`ossono, v`ogliono, d`evono</span>，不读成 poss<u>o</u>no。</li>
+  </ul>
+</div>
+
+<h3>4.1 用法</h3>
+<table>
+  <tr><th style="width:12%">动词</th><th style="width:16%">用法</th><th>课件例句</th></tr>
+  <tr><td class="it" rowspan="2">pot`ere</td><td class="zh">能、能够</td><td class="it">P`osso parl`are tre l`ingue.<span class="zh">　我会说三种语言。</span></td></tr>
+  <tr><td class="zh">请求、许可</td><td class="it">P`osso entr`are? / Pu`oi entr`are. / P`osso usc`ire?<span class="zh">　我能进来吗？／你可以进来。／我可以出去吗？</span><br>Pu`oi apr`ire la p`orta?<span class="zh">　你能开一下门吗？</span></td></tr>
+  <tr><td class="it" rowspan="2">vol`ere</td><td class="zh">想要某物</td><td class="it">V`oglio un caffè.<span class="zh">　我想要一杯咖啡。</span></td></tr>
+  <tr><td class="zh">想做某事</td><td class="it">Vogli`amo and`are al p`arco.<span class="zh">　我们想去公园。</span><br><span class="key">Vorr`ei</span> un caffè.<span class="zh">　vorr`ei 是条件式，“我想要”的委婉说法，点单时用。</span></td></tr>
+  <tr><td class="it" rowspan="3">dov`ere</td><td class="zh">必要</td><td class="it">D`evo studi`are. / Dobbi`amo part`ire.<span class="zh">　我必须学习。／我们得出发了。</span></td></tr>
+  <tr><td class="zh">义务</td><td class="it">D`evi aiut`arlo.<span class="zh">　你应该帮助他。</span></td></tr>
+  <tr><td class="zh">推测“应该……”</td><td class="it">D`evono `essere le tre.<span class="zh">　现在应该三点了。</span></td></tr>
+  <tr><td class="it" rowspan="2">sap`ere</td><td class="zh">知道</td><td class="it">Sai che dom`ani parti`amo per Shanghai?<span class="zh">　你知道我们明天要出发去上海吗？</span></td></tr>
+  <tr><td class="zh">会（技能）</td><td class="it">Sai suon`are la chit`arra? / Sai parl`are l'itali`ano?<span class="zh">　你会弹吉他吗？／你会说意大利语吗？</span></td></tr>
+</table>
+<div class="two-col avoid-break">
+  <div class="callout-warn">
+    <span class="tag-warn">易错</span> 推测时间：课件写的是 <span class="wrong">Deve essere le tre</span>。<span class="it">le tre</span> 是复数（<span class="it">S`ono le tre</span>），所以动词也要复数：<span class="right">Devono essere le tre</span>。一点钟才用单数：<span class="it">D`eve `essere l'una.</span>
+  </div>
+  <div class="callout-info">
+    <span class="tag-ex">拓展</span> <strong>sap`ere 和 pot`ere 都能译成“会”：</strong>学会的本领多用 <span class="it">sap`ere</span>（<span class="it">So nuot`are.</span> 我会游泳）；条件允许、能不能做用 <span class="it">pot`ere</span>（<span class="it">`Oggi non p`osso nuot`are, s`ono mal`ato.</span> 今天我不能游，我病了）。
+  </div>
+</div>
+
+<!-- ==================== 五、邀请 ==================== -->
+<h2>五、邀请 L'inv`ito 和短信 Il mess`aggio（第 10 周语法）</h2>
+
+<table>
+  <tr><th style="width:36%">邀请某人</th><th style="width:32%">接受邀请</th><th>拒绝邀请</th></tr>
+  <tr><td><span class="it">Andi`amo a…?</span> <span class="zh">我们去……？</span></td><td><span class="it">Sì, gr`azie. / D'acc`ordo!</span> <span class="zh">好，谢谢。／同意！</span></td><td><span class="it">No, mi dispi`ace.</span> <span class="zh">不了，不好意思。</span></td></tr>
+  <tr><td><span class="it">Vi`eni con noi a / in…?</span> <span class="zh">你和我们一起去……吗？</span></td><td><span class="it">Volenti`eri!</span> <span class="zh">乐意至极！</span></td><td><span class="it">Purtr`oppo non p`osso, d`evo…</span> <span class="zh">可惜我不能，我要……</span></td></tr>
+  <tr><td><span class="it">Vu`oi ven`ire…?</span> <span class="zh">你想来……吗？</span></td><td><span class="it">C`erto!</span> <span class="zh">当然！</span></td><td><span class="it">Non p`osso, ho già un imp`egno.</span> <span class="zh">我不能，我已经有事了。</span></td></tr>
+  <tr><td><span class="it">Che ne d`ici di…?</span> <span class="zh">你觉得……怎么样？</span></td><td><span class="it">Perché no!</span> <span class="zh">为什么不呢！（好啊）</span></td><td></td></tr>
+  <tr><td><span class="it">Perché non vi`eni con noi a f`are sport?</span> <span class="zh">你为什么不和我们一起去运动？</span></td><td><span class="it">Bu`ona id`ea! / Perf`etto!</span> <span class="zh">好主意！／太好了！</span></td><td></td></tr>
+</table>
+<div class="callout-warn"><span class="tag-warn">易错</span> 介词跟着地点走（第三部分）：<span class="it">Vi`eni con noi <span class="key">al</span> c`inema / <span class="key">in</span> discot`eca / <span class="key">a</span> mangi`are una p`izza?</span>　<span class="it">Che ne d`ici <span class="key">di</span> + 动词原形 / 名词</span>：<span class="it">Che ne d`ici di and`are al m`are?</span></div>
+
+<h3>5.1 怎么写邀请短信</h3>
+<div class="two-col">
+  <div>
+    <table>
+      <tr><th style="width:22%">步骤</th><th>可以用的句子</th></tr>
+      <tr><td class="zh">开头</td><td class="it">Ci`ao! / Hey! / C`ome stai? / C`ome va?</td></tr>
+      <tr><td class="zh">发出邀请</td><td class="it">Ti va di ven`ire… / Vu`oi ven`ire… con me?<br><span class="zh">+ 地点：</span>al c`inema / al ristor`ante / in discot`eca / al c`entro commerci`ale<br><span class="zh">+ 做什么：</span>a guard`are un film / a mangi`are qualc`osa / a ball`are / a f`are shopping</td></tr>
+      <tr><td class="zh">约时间</td><td class="it">Ci vedi`amo alle…</td></tr>
+      <tr><td class="zh">结尾</td><td class="it">F`ammi sap`ere. / Risp`ondimi pr`esto! / A pr`esto! / Un abbr`accio!</td></tr>
+    </table>
+    <div class="callout-info">词：<span class="it">la f`esta</span> 聚会 · <span class="it">ins`ieme</span> 一起 · <span class="it">il c`entro commerci`ale</span> 商场 · <span class="it">qualc`osa</span> 一些东西 · <span class="it">F`ammi sap`ere</span> 告诉我一声 · <span class="it">Risp`ondimi pr`esto</span> 快回我</div>
+  </div>
+  <div>
+    <div class="callout-green" style="margin-top:4px">
+      <span class="tag-tpl">课件范文 1</span><br>
+      <span class="it">Ci`ao M`arco! C`ome va? S`abato s`era f`accio una f`esta a c`asa mia. Ti va di ven`ire? Inizi`amo alle 19:00. Mangi`amo una p`izza, ascolti`amo m`usica e passi`amo un po' di t`empo ins`ieme. F`ammi sap`ere! A pr`esto, L`uca 😊</span>
+    </div>
+    <div class="callout-green">
+      <span class="tag-tpl">课件范文 2</span>（邀请别人去餐厅）<br>
+      <span class="it">Hey, `Anna! Vu`oi ven`ire con me al ristor`ante? Vorr`ei and`are in un nu`ovo ristor`ante giappon`ese in c`entro, mi pi`ace m`olto il sushi. Ci vedi`amo alle 8. Risp`ondimi pr`esto! Matt`ia</span>
+    </div>
+    <div class="callout-green">
+      <span class="tag-tpl">课堂练习参考</span>（邀请朋友去超市，15–30 词）<br>
+      <span class="it">Ci`ao, M`arco! Vu`oi ven`ire al supermerc`ato con me dom`ani? Vorr`ei and`are alle 12, pr`ima di pr`anzo. F`ammi sap`ere se vu`oi ven`ire. A pr`esto, ci vedi`amo dom`ani. Aless`andro</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 六、自测 ==================== -->
+<h2 class="page-break">六、自测（先做，再看后面的答案）</h2>
+<div class="quiz two-col">
+  <div>
+    <h4>A. 把序数词写成文字（作业题）</h4>
+    <ol>
+      <li>15° = <span class="blank"></span>　44° = <span class="blank"></span></li>
+      <li>17° = <span class="blank"></span>　3° = <span class="blank"></span></li>
+      <li>98° = <span class="blank"></span>　21° = <span class="blank"></span></li>
+      <li>66° = <span class="blank"></span>　35° = <span class="blank"></span></li>
+      <li>23° = <span class="blank"></span>　8° = <span class="blank"></span></li>
+    </ol>
+    <h4>B. 填地点前置词或缩合前置词</h4>
+    <ol start="6">
+      <li><span class="it">M`arco lav`ora <span class="blank"></span> bibliot`eca.</span></li>
+      <li><span class="it">Dom`ani v`ado <span class="blank"></span> Matt`eo.</span></li>
+      <li><span class="it">Ho l'influ`enza: d`evo and`are <span class="blank"></span> dottor`essa.</span></li>
+      <li><span class="it">A sett`embre p`arto <span class="blank"></span> il Giapp`one.</span></li>
+      <li><span class="it">Suo frat`ello va <span class="blank"></span> supermerc`ato t`utti i gi`orni.</span></li>
+      <li><span class="it">Vol`ete and`are <span class="blank"></span> c`entro stas`era?</span></li>
+      <li><span class="it">D`evo and`are <span class="blank"></span> neg`ozio di sc`arpe.</span></li>
+      <li><span class="it">Le mie p`enne non funzi`onano più: d`evo and`are <span class="blank"></span> cartoler`ia.</span></li>
+      <li><span class="it">Wang Lin vi`ene <span class="blank"></span> St`ati Un`iti, <span class="blank"></span> New York.</span></li>
+      <li><span class="it">Lor`enzo è <span class="blank"></span> R`oma.</span></li>
+      <li><span class="it">V`ado <span class="blank"></span> mia sor`ella, poi <span class="blank"></span> miei n`onni.</span></li>
+      <li><span class="it">`Abito <span class="blank"></span> Mil`ano, ma d'est`ate v`ado <span class="blank"></span> Sic`ilia.</span></li>
+    </ol>
+  </div>
+  <div>
+    <h4>C. 情态动词变位（课件练习二）</h4>
+    <ol start="18">
+      <li><span class="it">M`arco <span class="blank"></span> (vol`ere) f`are il music`ista.</span></li>
+      <li><span class="it">M`onica <span class="blank"></span> (sap`ere) parl`are tre l`ingue.</span></li>
+      <li><span class="it">I rag`azzi <span class="blank"></span> (dov`ere) studi`are m`olto per suon`are b`ene.</span></li>
+      <li><span class="it">Io <span class="blank"></span> (sap`ere) f`are t`ante c`ose.</span></li>
+      <li><span class="it">Gli stud`enti <span class="blank"></span> (vol`ere) and`are al c`inema dom`ani.</span></li>
+      <li><span class="it">I farmac`isti <span class="blank"></span> (sap`ere) spieg`are le medic`ine.</span></li>
+      <li><span class="it">Noi <span class="blank"></span> (dov`ere) part`ire, e voi <span class="blank"></span> (pot`ere) ven`ire?</span></li>
+    </ol>
+    <h4>D. 圈出重读音节</h4>
+    <ol start="25">
+      <li class="it">appartamento · monolocale · condominio · dormitorio</li>
+      <li class="it">abito · possono · vogliono · devono · cartoleria</li>
+    </ol>
+    <h4>E. 翻译成意大利语</h4>
+    <ol start="27">
+      <li>你住什么样的房子？——我住在一套两居室里，在五楼。</li>
+      <li>我家很明亮，有家具，但有点小。</li>
+      <li>你家有几个房间？——四个：客厅、卧室、卫生间和厨房。还有一个阳台。</li>
+      <li>我牙疼，今天下午得去看牙医。</li>
+      <li>你周六想和我们一起去电影院吗？——乐意至极！／可惜我不能，我已经有事了。</li>
+      <li>你会弹吉他吗？——不会，但我想学。</li>
+      <li>我是米兰人，但我从佛罗伦萨来。明天我动身去中国。</li>
+    </ol>
+  </div>
+</div>
+
+<h3 class="page-break">答案</h3>
+<div class="ans two-col">
+  <ol>
+    <li class="it">quindic`esimo · quarantaquattr`esimo</li>
+    <li class="it">diciassett`esimo · t`erzo</li>
+    <li class="it">novantott`esimo · ventun`esimo</li>
+    <li class="it">sessantasei`esimo · trentacinqu`esimo</li>
+    <li class="it">ventitre`esimo · ott`avo</li>
+    <li class="it">in（-teca 结尾）</li>
+    <li class="it">da（人名）</li>
+    <li class="it">dalla（职业）</li>
+    <li class="it">per</li>
+    <li class="it">al</li>
+    <li class="it">in</li>
+    <li class="it">al</li>
+    <li class="it">in（-ia 结尾）</li>
+    <li class="it">dagli（复数国名）· da（城市）</li>
+    <li class="it">di</li>
+    <li class="it">da（单数亲属）· dai（复数亲属）</li>
+    <li class="it">a（城市）· in（大岛）</li>
+  </ol>
+  <ol start="18">
+    <li class="it">vu`ole</li>
+    <li class="it">sa</li>
+    <li class="it">d`evono</li>
+    <li class="it">so</li>
+    <li class="it">v`ogliono</li>
+    <li class="it">s`anno</li>
+    <li class="it">dobbi`amo · pot`ete</li>
+    <li class="it">appartam`ento · monoloc`ale · condom`inio · dormit`orio</li>
+    <li class="it">`abito · p`ossono · v`ogliono · d`evono · cartoler`ia</li>
+    <li class="it">In che t`ipo di c`asa `abiti? — `Abito in un biloc`ale, al qu`into pi`ano.</li>
+    <li class="it">La mia c`asa è m`olto lumin`osa e arred`ata, ma un po' p`iccola.</li>
+    <li class="it">Qu`ante st`anze ci s`ono nella tua c`asa? — Ci s`ono qu`attro st`anze: il soggi`orno, la c`amera da l`etto, il b`agno e la cuc`ina. C'è `anche un balc`one.</li>
+    <li class="it">Ho mal di d`enti, `oggi pomer`iggio d`evo and`are dal dent`ista.</li>
+    <li class="it">Vu`oi ven`ire al c`inema con noi s`abato? — Volenti`eri! / Purtr`oppo non p`osso, ho già un imp`egno.</li>
+    <li class="it">Sai suon`are la chit`arra? — No, ma v`oglio impar`are.</li>
+    <li class="it">S`ono di Mil`ano, ma v`engo da Fir`enze. Dom`ani p`arto per la C`ina.</li>
+  </ol>
+</div>
+
+</main>
+<footer class="site-foot"><div class="wrap"><span>© 2026 Richard Wang</span><span>Grazie per la visita!</span></div></footer>
+<script>
+(function () {
+  var MARK = String.fromCharCode(96);
+  function textNodes() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var found = [];
+    while (walker.nextNode()) {
+      var n = walker.currentNode;
+      if (n.parentNode.nodeName !== "SCRIPT" && n.nodeValue.indexOf(MARK) !== -1) found.push(n);
+    }
+    return found;
+  }
+  var nodes = textNodes();
+  nodes.forEach(function (node) {
+    var frag = document.createDocumentFragment();
+    var parts = node.nodeValue.split(/`([AEIOUaeiou])/);
+    for (var i = 0; i < parts.length; i++) {
+      if (i % 2 === 0) {
+        if (parts[i]) frag.appendChild(document.createTextNode(parts[i]));
+      } else {
+        var s = document.createElement("span");
+        s.className = /[iI]/.test(parts[i]) ? "st si" : "st";
+        s.textContent = parts[i];
+        frag.appendChild(s);
+      }
+    }
+    node.parentNode.replaceChild(frag, node);
+  });
+  if (textNodes().length) {
+    document.body.insertAdjacentHTML("afterbegin", '<p style="color:red;font-weight:bold">重音标记残留：有反引号没被替换</p>');
+  }
+})();
+</script>
+</body>
+</html>
